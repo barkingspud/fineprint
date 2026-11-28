@@ -151,6 +151,17 @@ the demo customers into a developer test account and check they read back exactl
 HUBSPOT_ACCESS_TOKEN=... npm run hubspot:seed
 ```
 
+### The whole review on live systems
+
+With both loaded, `npm run review:live` runs the review the way the Worker does
+with QuickBooks and HubSpot connected: contracts read from HubSpot by Claude,
+QuickBooks invoices checked against the terms, and each exception investigated
+with HubSpot notes and QuickBooks credit memos. Each step is scored against the
+hand-checked answers; the latest result is in
+[`evals/reports/live-review.md`](evals/reports/live-review.md). It is read-only
+and calls the Claude API, so it runs on demand. In a cloud container, set
+`NODE_USE_ENV_PROXY=1`.
+
 ## Architecture
 
 | Part | Where | Notes |
@@ -167,7 +178,8 @@ HUBSPOT_ACCESS_TOKEN=... npm run hubspot:seed
 Working: review engine, golden set and gate, contract reading, the investigation
 agent, the confirm and approve workflow with stale-approval checks, the money
 ledger, the audit log, the review screens, and the QuickBooks Online and HubSpot
-connectors. Next: a live HubSpot load and deployment.
+connectors, checked end to end on a live HubSpot test account and QuickBooks
+sandbox. Next: deployment.
 
 ## Security
 

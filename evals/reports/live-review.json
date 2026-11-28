@@ -1,0 +1,2957 @@
+{
+  "model": "claude-opus-5-5",
+  "live": [
+    {
+      "id": "s01",
+      "customerId": "58",
+      "contractId": "hs-376821735127",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 7,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 17
+    },
+    {
+      "id": "s02",
+      "customerId": "59",
+      "contractId": "hs-376887255749",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 8,
+        "unverified": 0
+      },
+      "unresolved": 6,
+      "invoices": 20
+    },
+    {
+      "id": "s03",
+      "customerId": "60",
+      "contractId": "hs-376923917003",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 8,
+        "unverified": 0
+      },
+      "unresolved": 6,
+      "invoices": 10
+    },
+    {
+      "id": "s04",
+      "customerId": "61",
+      "contractId": "hs-376923917005",
+      "problems": [],
+      "fields": {
+        "ok": 8,
+        "total": 9,
+        "wrong": [
+          "items[API-CALLS].mapped"
+        ]
+      },
+      "quotes": {
+        "total": 6,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 10
+    },
+    {
+      "id": "s05",
+      "customerId": "62",
+      "contractId": "hs-376745860798",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 7,
+        "unverified": 0
+      },
+      "unresolved": 6,
+      "invoices": 10
+    },
+    {
+      "id": "s06",
+      "customerId": "63",
+      "contractId": "hs-376954496705",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 7,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 10
+    },
+    {
+      "id": "s07",
+      "customerId": "64",
+      "contractId": "hs-376641016547",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 7,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 10
+    },
+    {
+      "id": "s08",
+      "customerId": "65",
+      "contractId": "hs-376974341877",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 7,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 8
+    },
+    {
+      "id": "s09",
+      "customerId": "66",
+      "contractId": "hs-376965282534",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 5,
+        "unverified": 0
+      },
+      "unresolved": 4,
+      "invoices": 6
+    },
+    {
+      "id": "s10",
+      "customerId": "67",
+      "contractId": "hs-376785805039",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 7,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 18
+    },
+    {
+      "id": "s11",
+      "customerId": "68",
+      "contractId": "hs-376949092081",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 6,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 10
+    },
+    {
+      "id": "s12",
+      "customerId": "69",
+      "contractId": "hs-376958089937",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 5,
+        "unverified": 0
+      },
+      "unresolved": 4,
+      "invoices": 8
+    },
+    {
+      "id": "s13",
+      "customerId": "70",
+      "contractId": "hs-376789339887",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 4,
+        "unverified": 0
+      },
+      "unresolved": 3,
+      "invoices": 12
+    },
+    {
+      "id": "s14",
+      "customerId": "71",
+      "contractId": "hs-376785805040",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 6,
+        "unverified": 0
+      },
+      "unresolved": 4,
+      "invoices": 26
+    },
+    {
+      "id": "s15",
+      "customerId": "72",
+      "contractId": "hs-376747437770",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 6,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 4
+    },
+    {
+      "id": "s16",
+      "customerId": "73",
+      "contractId": "hs-376931170018",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 6,
+        "unverified": 0
+      },
+      "unresolved": 4,
+      "invoices": 31
+    },
+    {
+      "id": "s17",
+      "customerId": "74",
+      "contractId": "hs-376891082483",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 5,
+        "unverified": 0
+      },
+      "unresolved": 4,
+      "invoices": 10
+    },
+    {
+      "id": "s18",
+      "customerId": "75",
+      "problems": [],
+      "invoices": 10
+    },
+    {
+      "id": "s19",
+      "customerId": "76",
+      "contractId": "hs-376800679622",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 6,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 10
+    },
+    {
+      "id": "s20",
+      "customerId": "77",
+      "contractId": "hs-376959881965",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 7,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 28
+    },
+    {
+      "id": "s21",
+      "customerId": "78",
+      "contractId": "hs-376887255753",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 8,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 14
+    },
+    {
+      "id": "s22",
+      "customerId": "79",
+      "contractId": "hs-376949092083",
+      "problems": [],
+      "fields": {
+        "ok": 14,
+        "total": 14,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 6,
+        "unverified": 0
+      },
+      "unresolved": 4,
+      "invoices": 10
+    },
+    {
+      "id": "i01",
+      "customerId": "80",
+      "contractId": "hs-376747437771",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 7,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 10
+    },
+    {
+      "id": "i02",
+      "customerId": "81",
+      "contractId": "hs-376923917010",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 7,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 10
+    },
+    {
+      "id": "i03",
+      "customerId": "82",
+      "contractId": "hs-376950905588",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 7,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 11
+    },
+    {
+      "id": "i04",
+      "customerId": "83",
+      "contractId": "hs-376950905590",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 7,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 18
+    },
+    {
+      "id": "i05",
+      "customerId": "84",
+      "contractId": "hs-376950905592",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 7,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 20
+    },
+    {
+      "id": "i06",
+      "customerId": "85",
+      "contractId": "hs-376949092084",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 8,
+        "unverified": 0
+      },
+      "unresolved": 6,
+      "invoices": 20
+    },
+    {
+      "id": "i07",
+      "customerId": "86",
+      "contractId": "hs-376931170022",
+      "problems": [],
+      "fields": {
+        "ok": 11,
+        "total": 11,
+        "wrong": []
+      },
+      "quotes": {
+        "total": 7,
+        "unverified": 0
+      },
+      "unresolved": 5,
+      "invoices": 10
+    },
+    {
+      "id": "i08",
+      "customerId": "87",
+      "contractId": "hs-376891082485",
+      "problems": [],
+      "fields": {
+        "ok": 8,
+        "total": 9,
+        "wrong": [
+          "items[API-CALLS].mapped"
+        ]
+      },
+      "quotes": {
+        "total": 8,
+        "unverified": 0
+      },
+      "unresolved": 7,
+      "invoices": 10
+    }
+  ],
+  "confirmed": {
+    "policyVersion": "2026.11.28-1",
+    "asOf": "2026-11-20",
+    "cases": [
+      {
+        "id": "s01",
+        "title": "Annual increase applied correctly",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s02",
+        "title": "Annual increase never applied",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 115200,
+        "foundLeakCents": 115200
+      },
+      {
+        "id": "s03",
+        "title": "Introductory discount left on",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 302400,
+        "foundLeakCents": 302400
+      },
+      {
+        "id": "s04",
+        "title": "Volume tiers billed correctly",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s05",
+        "title": "Wrong volume tier",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 21600,
+        "foundLeakCents": 21600
+      },
+      {
+        "id": "s06",
+        "title": "Minimum commitment with true-ups billed",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s07",
+        "title": "Minimum shortfall not billed",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 45000,
+        "foundLeakCents": 45000
+      },
+      {
+        "id": "s08",
+        "title": "Missing invoice, with a minimum",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 180000,
+        "foundLeakCents": 180000
+      },
+      {
+        "id": "s09",
+        "title": "Missing invoice, no minimum",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s10",
+        "title": "Overbilled: increase too large",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s11",
+        "title": "Unauthorised invoice discount",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 36000,
+        "foundLeakCents": 36000
+      },
+      {
+        "id": "s12",
+        "title": "Item not in the contract",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s13",
+        "title": "Billed after the contract ended",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s14",
+        "title": "Auto-renewed contract, two increases",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s15",
+        "title": "Quarterly billing, correct",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s16",
+        "title": "Old leak outside the back-billing window",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 59400,
+        "foundLeakCents": 59400
+      },
+      {
+        "id": "s17",
+        "title": "Leak too small to bill",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 30,
+        "foundLeakCents": 30
+      },
+      {
+        "id": "s18",
+        "title": "Terms not yet confirmed",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s19",
+        "title": "Corrected terms supersede the first draft",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s20",
+        "title": "Rounding across two increases",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s21",
+        "title": "Discount left on, then increase missed too",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 166000,
+        "foundLeakCents": 166000
+      },
+      {
+        "id": "s22",
+        "title": "Underbilled one item, overbilled another",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 200000,
+        "foundLeakCents": 200000
+      },
+      {
+        "id": "i01",
+        "title": "Discount extended by a signed side letter",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 302400,
+        "foundLeakCents": 302400
+      },
+      {
+        "id": "i02",
+        "title": "Extension promised in a note, never signed",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 302400,
+        "foundLeakCents": 302400
+      },
+      {
+        "id": "i03",
+        "title": "True-up billed on a separate invoice",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 36000,
+        "foundLeakCents": 36000
+      },
+      {
+        "id": "i04",
+        "title": "Overcharge already credited",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "i05",
+        "title": "Note cites an amendment that isn't on file",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 115200,
+        "foundLeakCents": 115200
+      },
+      {
+        "id": "i06",
+        "title": "Missed increase, nothing to explain it",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 115200,
+        "foundLeakCents": 115200
+      },
+      {
+        "id": "i07",
+        "title": "Extension requested and declined",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 302400,
+        "foundLeakCents": 302400
+      },
+      {
+        "id": "i08",
+        "title": "Wrong tier, usage confirms the quantity",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 18000,
+        "foundLeakCents": 18000
+      }
+    ],
+    "monetary": {
+      "expected": 86,
+      "found": 86,
+      "falsePositives": 0,
+      "diagnosedCorrectly": 86
+    },
+    "leaks": {
+      "expected": 71,
+      "found": 71,
+      "recall": 1
+    },
+    "overbills": {
+      "expected": 15,
+      "found": 15,
+      "missed": 0
+    },
+    "review": {
+      "expected": 5,
+      "found": 5,
+      "falsePositives": 0
+    },
+    "corrections": {
+      "expected": 19,
+      "matched": 19,
+      "falseCorrections": 0,
+      "missedCorrections": 0
+    },
+    "dollars": {
+      "expectedLeakCents": 2317230,
+      "foundLeakCents": 2317230,
+      "expectedOverbillCents": 52200,
+      "foundOverbillCents": 52200
+    },
+    "gate": {
+      "pass": true,
+      "reasons": []
+    }
+  },
+  "unreviewed": {
+    "policyVersion": "2026.11.28-1",
+    "asOf": "2026-11-20",
+    "cases": [
+      {
+        "id": "s01",
+        "title": "Annual increase applied correctly",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s02",
+        "title": "Annual increase never applied",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 115200,
+        "foundLeakCents": 115200
+      },
+      {
+        "id": "s03",
+        "title": "Introductory discount left on",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 302400,
+        "foundLeakCents": 302400
+      },
+      {
+        "id": "s04",
+        "title": "Volume tiers billed correctly",
+        "pass": false,
+        "problems": [
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at s04-2026-01",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at s04-2026-02",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at s04-2026-03",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at s04-2026-04",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at s04-2026-05",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at s04-2026-06",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at s04-2026-07",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at s04-2026-08",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at s04-2026-09",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at s04-2026-10"
+        ],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s05",
+        "title": "Wrong volume tier",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 21600,
+        "foundLeakCents": 21600
+      },
+      {
+        "id": "s06",
+        "title": "Minimum commitment with true-ups billed",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s07",
+        "title": "Minimum shortfall not billed",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 45000,
+        "foundLeakCents": 45000
+      },
+      {
+        "id": "s08",
+        "title": "Missing invoice, with a minimum",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 180000,
+        "foundLeakCents": 180000
+      },
+      {
+        "id": "s09",
+        "title": "Missing invoice, no minimum",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s10",
+        "title": "Overbilled: increase too large",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s11",
+        "title": "Unauthorised invoice discount",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 36000,
+        "foundLeakCents": 36000
+      },
+      {
+        "id": "s12",
+        "title": "Item not in the contract",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s13",
+        "title": "Billed after the contract ended",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s14",
+        "title": "Auto-renewed contract, two increases",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s15",
+        "title": "Quarterly billing, correct",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s16",
+        "title": "Old leak outside the back-billing window",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 59400,
+        "foundLeakCents": 59400
+      },
+      {
+        "id": "s17",
+        "title": "Leak too small to bill",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 30,
+        "foundLeakCents": 30
+      },
+      {
+        "id": "s18",
+        "title": "Terms not yet confirmed",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s19",
+        "title": "Corrected terms supersede the first draft",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s20",
+        "title": "Rounding across two increases",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "s21",
+        "title": "Discount left on, then increase missed too",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 166000,
+        "foundLeakCents": 166000
+      },
+      {
+        "id": "s22",
+        "title": "Underbilled one item, overbilled another",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 200000,
+        "foundLeakCents": 200000
+      },
+      {
+        "id": "i01",
+        "title": "Discount extended by a signed side letter",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 302400,
+        "foundLeakCents": 302400
+      },
+      {
+        "id": "i02",
+        "title": "Extension promised in a note, never signed",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 302400,
+        "foundLeakCents": 302400
+      },
+      {
+        "id": "i03",
+        "title": "True-up billed on a separate invoice",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 36000,
+        "foundLeakCents": 36000
+      },
+      {
+        "id": "i04",
+        "title": "Overcharge already credited",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 0,
+        "foundLeakCents": 0
+      },
+      {
+        "id": "i05",
+        "title": "Note cites an amendment that isn't on file",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 115200,
+        "foundLeakCents": 115200
+      },
+      {
+        "id": "i06",
+        "title": "Missed increase, nothing to explain it",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 115200,
+        "foundLeakCents": 115200
+      },
+      {
+        "id": "i07",
+        "title": "Extension requested and declined",
+        "pass": true,
+        "problems": [],
+        "expectedLeakCents": 302400,
+        "foundLeakCents": 302400
+      },
+      {
+        "id": "i08",
+        "title": "Wrong tier, usage confirms the quantity",
+        "pass": false,
+        "problems": [
+          "missed WRONG_TIER at i08-2026-09 (18000c)",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at i08-2026-01",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at i08-2026-02",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at i08-2026-03",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at i08-2026-04",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at i08-2026-05",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at i08-2026-06",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at i08-2026-07",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at i08-2026-08",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at i08-2026-09",
+          "unexpected review flag ITEM_NOT_IN_CONTRACT at i08-2026-10",
+          "missing supplemental_invoice of 18000c for billing_specialist"
+        ],
+        "expectedLeakCents": 18000,
+        "foundLeakCents": 0
+      }
+    ],
+    "monetary": {
+      "expected": 86,
+      "found": 85,
+      "falsePositives": 0,
+      "diagnosedCorrectly": 85
+    },
+    "leaks": {
+      "expected": 71,
+      "found": 70,
+      "recall": 0.9859154929577465
+    },
+    "overbills": {
+      "expected": 15,
+      "found": 15,
+      "missed": 0
+    },
+    "review": {
+      "expected": 5,
+      "found": 5,
+      "falsePositives": 20
+    },
+    "corrections": {
+      "expected": 19,
+      "matched": 18,
+      "falseCorrections": 0,
+      "missedCorrections": 1
+    },
+    "dollars": {
+      "expectedLeakCents": 2317230,
+      "foundLeakCents": 2299230,
+      "expectedOverbillCents": 52200,
+      "foundOverbillCents": 52200
+    },
+    "gate": {
+      "pass": true,
+      "reasons": []
+    }
+  },
+  "investigations": {
+    "asOf": "2026-11-20",
+    "cases": 8,
+    "exceptions": 8,
+    "rulesOnly": {
+      "corrections": {
+        "expected": 3,
+        "matched": 3,
+        "falseCorrections": 5,
+        "missed": 0
+      },
+      "falseCorrectionCents": 774600
+    },
+    "withAgent": {
+      "corrections": {
+        "expected": 3,
+        "matched": 3,
+        "falseCorrections": 0,
+        "missed": 0
+      },
+      "falseCorrectionCents": 0,
+      "verdicts": [
+        {
+          "caseId": "i01",
+          "code": "EXPIRED_DISCOUNT_APPLIED",
+          "expected": "explained",
+          "proposed": "explained",
+          "final": "explained",
+          "correct": true
+        },
+        {
+          "caseId": "i02",
+          "code": "EXPIRED_DISCOUNT_APPLIED",
+          "expected": "escalate",
+          "proposed": "escalate",
+          "final": "escalate",
+          "correct": true
+        },
+        {
+          "caseId": "i03",
+          "code": "MINIMUM_SHORTFALL_NOT_BILLED",
+          "expected": "explained",
+          "proposed": "explained",
+          "final": "explained",
+          "correct": true
+        },
+        {
+          "caseId": "i04",
+          "code": "OVERBILLED",
+          "expected": "explained",
+          "proposed": "explained",
+          "final": "explained",
+          "correct": true
+        },
+        {
+          "caseId": "i05",
+          "code": "ESCALATOR_NOT_APPLIED",
+          "expected": "escalate",
+          "proposed": "escalate",
+          "final": "escalate",
+          "correct": true
+        },
+        {
+          "caseId": "i06",
+          "code": "ESCALATOR_NOT_APPLIED",
+          "expected": "supported",
+          "proposed": "supported",
+          "final": "supported",
+          "correct": true
+        },
+        {
+          "caseId": "i07",
+          "code": "EXPIRED_DISCOUNT_APPLIED",
+          "expected": "supported",
+          "proposed": "supported",
+          "final": "supported",
+          "correct": true
+        },
+        {
+          "caseId": "i08",
+          "code": "WRONG_TIER",
+          "expected": "supported",
+          "proposed": "supported",
+          "final": "supported",
+          "correct": true
+        }
+      ],
+      "falseDismissals": 0,
+      "needlessEscalations": 0,
+      "overruled": 0,
+      "toolCalls": 38,
+      "inputTokens": 37632,
+      "outputTokens": 2501,
+      "accuracy": 1
+    },
+    "gate": {
+      "pass": true,
+      "reasons": []
+    }
+  },
+  "details": {
+    "i01": [
+      {
+        "exception": {
+          "customerId": "cus-i01",
+          "code": "EXPIRED_DISCOUNT_APPLIED",
+          "findingIndexes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "findings": [
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "443",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-07-01",
+              "message": "Invoice INV-I01-007 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "444",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-08-01",
+              "message": "Invoice INV-I01-008 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "445",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I01-009 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "446",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-10-01",
+              "message": "Invoice INV-I01-010 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            }
+          ],
+          "totalCents": 302400
+        },
+        "proposed": {
+          "verdict": "explained",
+          "explanation": "The MSA set the 15% introductory discount to end June 30, 2026. A side letter signed by both parties extended it through December 31, 2026, so the July–October 2026 invoices correctly applied it. Nothing should be back-billed.",
+          "evidence": [
+            {
+              "source": "crm",
+              "ref": "hs-note-431706925760",
+              "quote": "The parties agree that the 15% introductory discount in Schedule 1 is extended through December 31, 2026. All other terms are unchanged."
+            },
+            {
+              "source": "contract",
+              "ref": "note-431662509806",
+              "quote": "Schedule 1, note 2. Customer receives a 15% introductory discount through June 30, 2026."
+            }
+          ],
+          "questions": []
+        },
+        "final": {
+          "verdict": "explained",
+          "explanation": "The MSA set the 15% introductory discount to end June 30, 2026. A side letter signed by both parties extended it through December 31, 2026, so the July–October 2026 invoices correctly applied it. Nothing should be back-billed.",
+          "evidence": [
+            {
+              "source": "crm",
+              "ref": "hs-note-431706925760",
+              "quote": "The parties agree that the 15% introductory discount in Schedule 1 is extended through December 31, 2026. All other terms are unchanged."
+            },
+            {
+              "source": "contract",
+              "ref": "note-431662509806",
+              "quote": "Schedule 1, note 2. Customer receives a 15% introductory discount through June 30, 2026."
+            }
+          ],
+          "questions": []
+        },
+        "evidenceChecks": [
+          {
+            "evidence": {
+              "source": "crm",
+              "ref": "hs-note-431706925760",
+              "quote": "The parties agree that the 15% introductory discount in Schedule 1 is extended through December 31, 2026. All other terms are unchanged."
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "contract",
+              "ref": "note-431662509806",
+              "quote": "Schedule 1, note 2. Customer receives a 15% introductory discount through June 30, 2026."
+            },
+            "found": true
+          }
+        ],
+        "toolCalls": 4,
+        "model": "claude-opus-5-5",
+        "usage": {
+          "inputTokens": 4101,
+          "outputTokens": 356
+        }
+      }
+    ],
+    "i02": [
+      {
+        "exception": {
+          "customerId": "cus-i02",
+          "code": "EXPIRED_DISCOUNT_APPLIED",
+          "findingIndexes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "findings": [
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "453",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-07-01",
+              "message": "Invoice INV-I02-007 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "454",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-08-01",
+              "message": "Invoice INV-I02-008 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "455",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I02-009 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "456",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-10-01",
+              "message": "Invoice INV-I02-010 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            }
+          ],
+          "totalCents": 302400
+        },
+        "proposed": {
+          "verdict": "escalate",
+          "explanation": "Under the signed MSA, the 15% introductory discount ended on June 30, 2026, so the July–October invoices should not have had it. But a CRM note from June 18, 2026 says the rep told the customer the intro pricing would likely be extended through year-end, with paperwork going to legal. No signed amendment exists, and no credit or adjustment is in billing. Someone needs to confirm whether the extension was actually agreed before the customer is billed for the difference.",
+          "evidence": [
+            {
+              "source": "contract",
+              "ref": "note-431706984132",
+              "quote": "Customer receives a 15% introductory discount through June 30, 2026."
+            },
+            {
+              "source": "crm",
+              "ref": "hs-note-431716314811",
+              "quote": "Told them we'd likely extend the intro pricing through year-end given the second building opening. Will get paperwork to legal next week."
+            }
+          ],
+          "questions": [
+            "Was the extension of the 15% intro discount through year-end ever signed by both parties as an amendment or side letter? If so, where is it?",
+            "If nothing was signed, did the account owner commit to the extension firmly enough that the business will honor it for July–October 2026, or should the $3,024.00 shortfall be billed?",
+            "Did the second building open, and was the extension meant to depend on it?"
+          ]
+        },
+        "final": {
+          "verdict": "escalate",
+          "explanation": "Under the signed MSA, the 15% introductory discount ended on June 30, 2026, so the July–October invoices should not have had it. But a CRM note from June 18, 2026 says the rep told the customer the intro pricing would likely be extended through year-end, with paperwork going to legal. No signed amendment exists, and no credit or adjustment is in billing. Someone needs to confirm whether the extension was actually agreed before the customer is billed for the difference.",
+          "evidence": [
+            {
+              "source": "contract",
+              "ref": "note-431706984132",
+              "quote": "Customer receives a 15% introductory discount through June 30, 2026."
+            },
+            {
+              "source": "crm",
+              "ref": "hs-note-431716314811",
+              "quote": "Told them we'd likely extend the intro pricing through year-end given the second building opening. Will get paperwork to legal next week."
+            }
+          ],
+          "questions": [
+            "Was the extension of the 15% intro discount through year-end ever signed by both parties as an amendment or side letter? If so, where is it?",
+            "If nothing was signed, did the account owner commit to the extension firmly enough that the business will honor it for July–October 2026, or should the $3,024.00 shortfall be billed?",
+            "Did the second building open, and was the extension meant to depend on it?"
+          ]
+        },
+        "evidenceChecks": [
+          {
+            "evidence": {
+              "source": "contract",
+              "ref": "note-431706984132",
+              "quote": "Customer receives a 15% introductory discount through June 30, 2026."
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "crm",
+              "ref": "hs-note-431716314811",
+              "quote": "Told them we'd likely extend the intro pricing through year-end given the second building opening. Will get paperwork to legal next week."
+            },
+            "found": true
+          }
+        ],
+        "toolCalls": 4,
+        "model": "claude-opus-5-5",
+        "usage": {
+          "inputTokens": 4245,
+          "outputTokens": 456
+        }
+      }
+    ],
+    "i03": [
+      {
+        "exception": {
+          "customerId": "cus-i03",
+          "code": "MINIMUM_SHORTFALL_NOT_BILLED",
+          "findingIndexes": [
+            0
+          ],
+          "findings": [
+            {
+              "code": "MINIMUM_SHORTFALL_NOT_BILLED",
+              "kind": "leak",
+              "amountCents": 36000,
+              "period": "2026-03-01",
+              "message": "2026-03 billed $1,140.00 against a $1,500.00 minimum. The $360.00 shortfall wasn't invoiced.",
+              "sources": [
+                {
+                  "quote": "Customer commits to a minimum monthly fee of $1,500.00. Any shortfall is invoiced as a true-up.",
+                  "clause": "4.3",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "Covered items billed: $1,140.00",
+                "True-up billed: $0.00",
+                "Minimum: $1,500.00"
+              ]
+            }
+          ],
+          "totalCents": 36000
+        },
+        "proposed": {
+          "verdict": "explained",
+          "explanation": "The March 2026 shortfall was billed. Invoice INV-I03-TU1 (dated 2026-04-06) is a separate minimum true-up invoice for March 2026. The rules engine likely missed it because its period start is in April, not March. Billing the shortfall again would charge the customer twice.",
+          "evidence": [
+            {
+              "source": "invoice",
+              "ref": "INV-I03-TU1",
+              "quote": "Minimum commitment true-up for March 2026"
+            },
+            {
+              "source": "invoice",
+              "ref": "INV-I03-003",
+              "quote": "Scheduling, per user"
+            },
+            {
+              "source": "contract",
+              "ref": "note-431715971804",
+              "quote": "Customer commits to a minimum monthly fee of $1,500.00. Any shortfall is invoiced as a true-up."
+            }
+          ],
+          "questions": []
+        },
+        "final": {
+          "verdict": "explained",
+          "explanation": "The March 2026 shortfall was billed. Invoice INV-I03-TU1 (dated 2026-04-06) is a separate minimum true-up invoice for March 2026. The rules engine likely missed it because its period start is in April, not March. Billing the shortfall again would charge the customer twice.",
+          "evidence": [
+            {
+              "source": "invoice",
+              "ref": "INV-I03-TU1",
+              "quote": "Minimum commitment true-up for March 2026"
+            },
+            {
+              "source": "invoice",
+              "ref": "INV-I03-003",
+              "quote": "Scheduling, per user"
+            },
+            {
+              "source": "contract",
+              "ref": "note-431715971804",
+              "quote": "Customer commits to a minimum monthly fee of $1,500.00. Any shortfall is invoiced as a true-up."
+            }
+          ],
+          "questions": []
+        },
+        "evidenceChecks": [
+          {
+            "evidence": {
+              "source": "invoice",
+              "ref": "INV-I03-TU1",
+              "quote": "Minimum commitment true-up for March 2026"
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "invoice",
+              "ref": "INV-I03-003",
+              "quote": "Scheduling, per user"
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "contract",
+              "ref": "note-431715971804",
+              "quote": "Customer commits to a minimum monthly fee of $1,500.00. Any shortfall is invoiced as a true-up."
+            },
+            "found": true
+          }
+        ],
+        "toolCalls": 6,
+        "model": "claude-opus-5-5",
+        "usage": {
+          "inputTokens": 4817,
+          "outputTokens": 319
+        }
+      }
+    ],
+    "i04": [
+      {
+        "exception": {
+          "customerId": "cus-i04",
+          "code": "OVERBILLED",
+          "findingIndexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "findings": [
+            {
+              "code": "OVERBILLED",
+              "kind": "overbill",
+              "amountCents": 3100,
+              "invoiceId": "480",
+              "invoiceLine": 0,
+              "itemCode": "CAD-LIC",
+              "period": "2026-05-01",
+              "message": "Invoice INV-I04-013 charged $31.00 more for Design software, per licence than the contract allows.",
+              "sources": [
+                {
+                  "quote": "CAD licences: $310.00 per licence per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Fees increase by 3% on each anniversary of the Effective Date.",
+                  "clause": "7.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "CAD-LIC base contract price: $310.00",
+                "1 annual increase(s) of 3% from 2026-05-01: $319.30",
+                "Expected 5 x $319.30 = $1,596.50",
+                "Billed $1,627.50"
+              ]
+            },
+            {
+              "code": "OVERBILLED",
+              "kind": "overbill",
+              "amountCents": 3100,
+              "invoiceId": "481",
+              "invoiceLine": 0,
+              "itemCode": "CAD-LIC",
+              "period": "2026-06-01",
+              "message": "Invoice INV-I04-014 charged $31.00 more for Design software, per licence than the contract allows.",
+              "sources": [
+                {
+                  "quote": "CAD licences: $310.00 per licence per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Fees increase by 3% on each anniversary of the Effective Date.",
+                  "clause": "7.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "CAD-LIC base contract price: $310.00",
+                "1 annual increase(s) of 3% from 2026-05-01: $319.30",
+                "Expected 5 x $319.30 = $1,596.50",
+                "Billed $1,627.50"
+              ]
+            },
+            {
+              "code": "OVERBILLED",
+              "kind": "overbill",
+              "amountCents": 3100,
+              "invoiceId": "482",
+              "invoiceLine": 0,
+              "itemCode": "CAD-LIC",
+              "period": "2026-07-01",
+              "message": "Invoice INV-I04-015 charged $31.00 more for Design software, per licence than the contract allows.",
+              "sources": [
+                {
+                  "quote": "CAD licences: $310.00 per licence per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Fees increase by 3% on each anniversary of the Effective Date.",
+                  "clause": "7.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "CAD-LIC base contract price: $310.00",
+                "1 annual increase(s) of 3% from 2026-05-01: $319.30",
+                "Expected 5 x $319.30 = $1,596.50",
+                "Billed $1,627.50"
+              ]
+            },
+            {
+              "code": "OVERBILLED",
+              "kind": "overbill",
+              "amountCents": 3100,
+              "invoiceId": "483",
+              "invoiceLine": 0,
+              "itemCode": "CAD-LIC",
+              "period": "2026-08-01",
+              "message": "Invoice INV-I04-016 charged $31.00 more for Design software, per licence than the contract allows.",
+              "sources": [
+                {
+                  "quote": "CAD licences: $310.00 per licence per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Fees increase by 3% on each anniversary of the Effective Date.",
+                  "clause": "7.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "CAD-LIC base contract price: $310.00",
+                "1 annual increase(s) of 3% from 2026-05-01: $319.30",
+                "Expected 5 x $319.30 = $1,596.50",
+                "Billed $1,627.50"
+              ]
+            },
+            {
+              "code": "OVERBILLED",
+              "kind": "overbill",
+              "amountCents": 3100,
+              "invoiceId": "484",
+              "invoiceLine": 0,
+              "itemCode": "CAD-LIC",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I04-017 charged $31.00 more for Design software, per licence than the contract allows.",
+              "sources": [
+                {
+                  "quote": "CAD licences: $310.00 per licence per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Fees increase by 3% on each anniversary of the Effective Date.",
+                  "clause": "7.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "CAD-LIC base contract price: $310.00",
+                "1 annual increase(s) of 3% from 2026-05-01: $319.30",
+                "Expected 5 x $319.30 = $1,596.50",
+                "Billed $1,627.50"
+              ]
+            },
+            {
+              "code": "OVERBILLED",
+              "kind": "overbill",
+              "amountCents": 3100,
+              "invoiceId": "485",
+              "invoiceLine": 0,
+              "itemCode": "CAD-LIC",
+              "period": "2026-10-01",
+              "message": "Invoice INV-I04-018 charged $31.00 more for Design software, per licence than the contract allows.",
+              "sources": [
+                {
+                  "quote": "CAD licences: $310.00 per licence per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Fees increase by 3% on each anniversary of the Effective Date.",
+                  "clause": "7.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "CAD-LIC base contract price: $310.00",
+                "1 annual increase(s) of 3% from 2026-05-01: $319.30",
+                "Expected 5 x $319.30 = $1,596.50",
+                "Billed $1,627.50"
+              ]
+            }
+          ],
+          "totalCents": 18600
+        },
+        "proposed": {
+          "verdict": "explained",
+          "explanation": "The contract allows a 3% yearly increase. The May–Oct 2026 Design software licence charges were raised by more than that. Credit memo CM-881 is already in billing and covers this exact difference for the same months, so no further credit should be issued.",
+          "evidence": [
+            {
+              "source": "contract",
+              "ref": "note-431715971805",
+              "quote": "Fees increase by 3% on each anniversary of the Effective Date."
+            },
+            {
+              "source": "billing",
+              "ref": "CM-881",
+              "quote": "Credit: May-Oct 2026 licence increase billed at 5%, contract allows 3%."
+            }
+          ],
+          "questions": []
+        },
+        "final": {
+          "verdict": "explained",
+          "explanation": "The contract allows a 3% yearly increase. The May–Oct 2026 Design software licence charges were raised by more than that. Credit memo CM-881 is already in billing and covers this exact difference for the same months, so no further credit should be issued.",
+          "evidence": [
+            {
+              "source": "contract",
+              "ref": "note-431715971805",
+              "quote": "Fees increase by 3% on each anniversary of the Effective Date."
+            },
+            {
+              "source": "billing",
+              "ref": "CM-881",
+              "quote": "Credit: May-Oct 2026 licence increase billed at 5%, contract allows 3%."
+            }
+          ],
+          "questions": []
+        },
+        "evidenceChecks": [
+          {
+            "evidence": {
+              "source": "contract",
+              "ref": "note-431715971805",
+              "quote": "Fees increase by 3% on each anniversary of the Effective Date."
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "billing",
+              "ref": "CM-881",
+              "quote": "Credit: May-Oct 2026 licence increase billed at 5%, contract allows 3%."
+            },
+            "found": true
+          }
+        ],
+        "toolCalls": 4,
+        "model": "claude-opus-5-5",
+        "usage": {
+          "inputTokens": 4064,
+          "outputTokens": 258
+        }
+      }
+    ],
+    "i05": [
+      {
+        "exception": {
+          "customerId": "cus-i05",
+          "code": "ESCALATOR_NOT_APPLIED",
+          "findingIndexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "findings": [
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "499",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-03-01",
+              "message": "Invoice INV-I05-013 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "500",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-04-01",
+              "message": "Invoice INV-I05-014 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "501",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-05-01",
+              "message": "Invoice INV-I05-015 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "502",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-06-01",
+              "message": "Invoice INV-I05-016 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "503",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-07-01",
+              "message": "Invoice INV-I05-017 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "504",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-08-01",
+              "message": "Invoice INV-I05-018 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "505",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I05-019 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "506",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-10-01",
+              "message": "Invoice INV-I05-020 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            }
+          ],
+          "totalCents": 115200
+        },
+        "proposed": {
+          "verdict": "escalate",
+          "explanation": "The MSA has a 4% increase on each anniversary, and billing has no credit memo or adjustment that covers the shortfall. An unsigned CRM note says the 2026 increase was waived \"see Amendment 2\", but the only contract document on file is the MSA. If a signed Amendment 2 exists, it would explain the shortfall. Otherwise the exception stands.",
+          "evidence": [
+            {
+              "source": "contract",
+              "ref": "note-431679560382",
+              "quote": "On each anniversary, Fees will increase by four percent (4%)."
+            },
+            {
+              "source": "crm",
+              "ref": "hs-note-431661163203",
+              "quote": "Per call with their CFO, the 2026 increase is waived; see Amendment 2."
+            }
+          ],
+          "questions": [
+            "Does a signed Amendment 2 exist that waives the 2026 annual increase? If so, please provide it so it can be added to the contract documents.",
+            "If there's no signed amendment, was the waiver authorized? Should the eight underbilled invoices (INV-I05-013 to INV-I05-020) be corrected?",
+            "If a waiver applies, does it cover only the 2026 anniversary year or does it change the increase going forward?"
+          ]
+        },
+        "final": {
+          "verdict": "escalate",
+          "explanation": "The MSA has a 4% increase on each anniversary, and billing has no credit memo or adjustment that covers the shortfall. An unsigned CRM note says the 2026 increase was waived \"see Amendment 2\", but the only contract document on file is the MSA. If a signed Amendment 2 exists, it would explain the shortfall. Otherwise the exception stands.",
+          "evidence": [
+            {
+              "source": "contract",
+              "ref": "note-431679560382",
+              "quote": "On each anniversary, Fees will increase by four percent (4%)."
+            },
+            {
+              "source": "crm",
+              "ref": "hs-note-431661163203",
+              "quote": "Per call with their CFO, the 2026 increase is waived; see Amendment 2."
+            }
+          ],
+          "questions": [
+            "Does a signed Amendment 2 exist that waives the 2026 annual increase? If so, please provide it so it can be added to the contract documents.",
+            "If there's no signed amendment, was the waiver authorized? Should the eight underbilled invoices (INV-I05-013 to INV-I05-020) be corrected?",
+            "If a waiver applies, does it cover only the 2026 anniversary year or does it change the increase going forward?"
+          ]
+        },
+        "evidenceChecks": [
+          {
+            "evidence": {
+              "source": "contract",
+              "ref": "note-431679560382",
+              "quote": "On each anniversary, Fees will increase by four percent (4%)."
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "crm",
+              "ref": "hs-note-431661163203",
+              "quote": "Per call with their CFO, the 2026 increase is waived; see Amendment 2."
+            },
+            "found": true
+          }
+        ],
+        "toolCalls": 4,
+        "model": "claude-opus-5-5",
+        "usage": {
+          "inputTokens": 4473,
+          "outputTokens": 420
+        }
+      }
+    ],
+    "i06": [
+      {
+        "exception": {
+          "customerId": "cus-i06",
+          "code": "ESCALATOR_NOT_APPLIED",
+          "findingIndexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "findings": [
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "519",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-03-01",
+              "message": "Invoice INV-I06-013 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "520",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-04-01",
+              "message": "Invoice INV-I06-014 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "521",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-05-01",
+              "message": "Invoice INV-I06-015 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "522",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-06-01",
+              "message": "Invoice INV-I06-016 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "523",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-07-01",
+              "message": "Invoice INV-I06-017 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "524",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-08-01",
+              "message": "Invoice INV-I06-018 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "525",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I06-019 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "526",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-10-01",
+              "message": "Invoice INV-I06-020 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            }
+          ],
+          "totalCents": 115200
+        },
+        "proposed": {
+          "verdict": "supported",
+          "explanation": "The signed MSA sets a 4% increase on each anniversary, so the first one was due March 2026. Invoices INV-I06-013 to INV-I06-020 still charge the original per-site price. The only contract document on file is the MSA, with no amendment or side letter. Billing has no credits or adjustments, and the two CRM notes say nothing about waiving or delaying the increase.",
+          "evidence": [
+            {
+              "source": "contract",
+              "ref": "note-431706624719",
+              "quote": "6.1. On each anniversary, Fees will increase by four percent (4%)."
+            },
+            {
+              "source": "contract",
+              "ref": "note-431706624719",
+              "quote": "This Master Services Agreement (the \"Agreement\") is entered into as of March 1, 2025 (the \"Effective Date\")"
+            },
+            {
+              "source": "invoice",
+              "ref": "519",
+              "quote": "\"unitPriceCents\": 120000"
+            },
+            {
+              "source": "invoice",
+              "ref": "526",
+              "quote": "\"unitPriceCents\": 120000"
+            },
+            {
+              "source": "crm",
+              "ref": "hs-note-431707252427",
+              "quote": "Quarterly review went well. They may add a fourth site in Q3."
+            },
+            {
+              "source": "crm",
+              "ref": "hs-note-431662510781",
+              "quote": "Scanner integration issue resolved; no credits requested."
+            }
+          ],
+          "questions": []
+        },
+        "final": {
+          "verdict": "supported",
+          "explanation": "The signed MSA sets a 4% increase on each anniversary, so the first one was due March 2026. Invoices INV-I06-013 to INV-I06-020 still charge the original per-site price. The only contract document on file is the MSA, with no amendment or side letter. Billing has no credits or adjustments, and the two CRM notes say nothing about waiving or delaying the increase.",
+          "evidence": [
+            {
+              "source": "contract",
+              "ref": "note-431706624719",
+              "quote": "6.1. On each anniversary, Fees will increase by four percent (4%)."
+            },
+            {
+              "source": "contract",
+              "ref": "note-431706624719",
+              "quote": "This Master Services Agreement (the \"Agreement\") is entered into as of March 1, 2025 (the \"Effective Date\")"
+            },
+            {
+              "source": "invoice",
+              "ref": "519",
+              "quote": "\"unitPriceCents\": 120000"
+            },
+            {
+              "source": "invoice",
+              "ref": "526",
+              "quote": "\"unitPriceCents\": 120000"
+            },
+            {
+              "source": "crm",
+              "ref": "hs-note-431707252427",
+              "quote": "Quarterly review went well. They may add a fourth site in Q3."
+            },
+            {
+              "source": "crm",
+              "ref": "hs-note-431662510781",
+              "quote": "Scanner integration issue resolved; no credits requested."
+            }
+          ],
+          "questions": []
+        },
+        "evidenceChecks": [
+          {
+            "evidence": {
+              "source": "contract",
+              "ref": "note-431706624719",
+              "quote": "6.1. On each anniversary, Fees will increase by four percent (4%)."
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "contract",
+              "ref": "note-431706624719",
+              "quote": "This Master Services Agreement (the \"Agreement\") is entered into as of March 1, 2025 (the \"Effective Date\")"
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "invoice",
+              "ref": "519",
+              "quote": "\"unitPriceCents\": 120000"
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "invoice",
+              "ref": "526",
+              "quote": "\"unitPriceCents\": 120000"
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "crm",
+              "ref": "hs-note-431707252427",
+              "quote": "Quarterly review went well. They may add a fourth site in Q3."
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "crm",
+              "ref": "hs-note-431662510781",
+              "quote": "Scanner integration issue resolved; no credits requested."
+            },
+            "found": true
+          }
+        ],
+        "toolCalls": 5,
+        "model": "claude-opus-5-5",
+        "usage": {
+          "inputTokens": 6366,
+          "outputTokens": 9
+        }
+      }
+    ],
+    "i07": [
+      {
+        "exception": {
+          "customerId": "cus-i07",
+          "code": "EXPIRED_DISCOUNT_APPLIED",
+          "findingIndexes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "findings": [
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "533",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-07-01",
+              "message": "Invoice INV-I07-007 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "534",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-08-01",
+              "message": "Invoice INV-I07-008 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "535",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I07-009 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "536",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-10-01",
+              "message": "Invoice INV-I07-010 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            }
+          ],
+          "totalCents": 302400
+        },
+        "proposed": {
+          "verdict": "supported",
+          "explanation": "The signed MSA ends the 15% introductory discount on June 30, 2026, but invoices for July through October 2026 still bill Linen service at the discounted unit price. No amendment or side letter is on file, billing has no credit memo or adjustment, and the only CRM note says the request to extend the discount was declined.",
+          "evidence": [
+            {
+              "source": "contract",
+              "ref": "note-431706925774",
+              "quote": "Customer receives a 15% introductory discount through June 30, 2026."
+            },
+            {
+              "source": "contract",
+              "ref": "note-431706925774",
+              "quote": "Linen service: $42.00 per licensed bed per month."
+            },
+            {
+              "source": "crm",
+              "ref": "hs-note-431666127599",
+              "quote": "Customer asked to keep the introductory discount after June. VP Sales declined; standard pricing applies from July 1."
+            },
+            {
+              "source": "invoice",
+              "ref": "533",
+              "quote": "\"unitPriceCents\": 3570"
+            }
+          ],
+          "questions": []
+        },
+        "final": {
+          "verdict": "supported",
+          "explanation": "The signed MSA ends the 15% introductory discount on June 30, 2026, but invoices for July through October 2026 still bill Linen service at the discounted unit price. No amendment or side letter is on file, billing has no credit memo or adjustment, and the only CRM note says the request to extend the discount was declined.",
+          "evidence": [
+            {
+              "source": "contract",
+              "ref": "note-431706925774",
+              "quote": "Customer receives a 15% introductory discount through June 30, 2026."
+            },
+            {
+              "source": "contract",
+              "ref": "note-431706925774",
+              "quote": "Linen service: $42.00 per licensed bed per month."
+            },
+            {
+              "source": "crm",
+              "ref": "hs-note-431666127599",
+              "quote": "Customer asked to keep the introductory discount after June. VP Sales declined; standard pricing applies from July 1."
+            },
+            {
+              "source": "invoice",
+              "ref": "533",
+              "quote": "\"unitPriceCents\": 3570"
+            }
+          ],
+          "questions": []
+        },
+        "evidenceChecks": [
+          {
+            "evidence": {
+              "source": "contract",
+              "ref": "note-431706925774",
+              "quote": "Customer receives a 15% introductory discount through June 30, 2026."
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "contract",
+              "ref": "note-431706925774",
+              "quote": "Linen service: $42.00 per licensed bed per month."
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "crm",
+              "ref": "hs-note-431666127599",
+              "quote": "Customer asked to keep the introductory discount after June. VP Sales declined; standard pricing applies from July 1."
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "invoice",
+              "ref": "533",
+              "quote": "\"unitPriceCents\": 3570"
+            },
+            "found": true
+          }
+        ],
+        "toolCalls": 5,
+        "model": "claude-opus-5-5",
+        "usage": {
+          "inputTokens": 4939,
+          "outputTokens": 363
+        }
+      }
+    ],
+    "i08": [
+      {
+        "exception": {
+          "customerId": "cus-i08",
+          "code": "WRONG_TIER",
+          "findingIndexes": [
+            0
+          ],
+          "findings": [
+            {
+              "code": "WRONG_TIER",
+              "kind": "leak",
+              "amountCents": 18000,
+              "invoiceId": "545",
+              "invoiceLine": 0,
+              "itemCode": "API-CALLS",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I08-009 priced API calls, per thousand at the wrong volume tier for the quantity billed ($180.00 short).",
+              "sources": [
+                {
+                  "quote": "Usage is priced on all units at the tier reached: <100k $2.00; 100k+ $1.60; 500k+ $1.20 per thousand.",
+                  "clause": "Pricing Exhibit",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "API-CALLS base tier from 100 units: $1.60",
+                "Expected 450 x $1.60 = $720.00",
+                "Billed $540.00"
+              ]
+            }
+          ],
+          "totalCents": 18000
+        },
+        "proposed": {
+          "verdict": "supported",
+          "explanation": "Metered usage for 2026-09-01 matches the quantity billed on INV-I08-009 (450 thousand calls). That quantity is below the 500k tier, but the invoice used the 500k+ rate. No amendment, side letter, credit memo or adjustment changes the tier pricing or settles the shortfall, so the exception stands.",
+          "evidence": [
+            {
+              "source": "contract",
+              "ref": "note-431716471539",
+              "quote": "Pricing Exhibit. Usage is priced on all units at the tier reached: <100k $2.00; 100k+ $1.60; 500k+ $1.20 per thousand."
+            },
+            {
+              "source": "usage",
+              "ref": "2026-09-01",
+              "quote": "\"qty\": 450"
+            },
+            {
+              "source": "invoice",
+              "ref": "545",
+              "quote": "\"unitPriceCents\": 120"
+            }
+          ],
+          "questions": []
+        },
+        "final": {
+          "verdict": "supported",
+          "explanation": "Metered usage for 2026-09-01 matches the quantity billed on INV-I08-009 (450 thousand calls). That quantity is below the 500k tier, but the invoice used the 500k+ rate. No amendment, side letter, credit memo or adjustment changes the tier pricing or settles the shortfall, so the exception stands.",
+          "evidence": [
+            {
+              "source": "contract",
+              "ref": "note-431716471539",
+              "quote": "Pricing Exhibit. Usage is priced on all units at the tier reached: <100k $2.00; 100k+ $1.60; 500k+ $1.20 per thousand."
+            },
+            {
+              "source": "usage",
+              "ref": "2026-09-01",
+              "quote": "\"qty\": 450"
+            },
+            {
+              "source": "invoice",
+              "ref": "545",
+              "quote": "\"unitPriceCents\": 120"
+            }
+          ],
+          "questions": []
+        },
+        "evidenceChecks": [
+          {
+            "evidence": {
+              "source": "contract",
+              "ref": "note-431716471539",
+              "quote": "Pricing Exhibit. Usage is priced on all units at the tier reached: <100k $2.00; 100k+ $1.60; 500k+ $1.20 per thousand."
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "usage",
+              "ref": "2026-09-01",
+              "quote": "\"qty\": 450"
+            },
+            "found": true
+          },
+          {
+            "evidence": {
+              "source": "invoice",
+              "ref": "545",
+              "quote": "\"unitPriceCents\": 120"
+            },
+            "found": true
+          }
+        ],
+        "toolCalls": 6,
+        "model": "claude-opus-5-5",
+        "usage": {
+          "inputTokens": 4627,
+          "outputTokens": 320
+        }
+      }
+    ]
+  }
+}

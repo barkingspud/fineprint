@@ -83,11 +83,18 @@ export class HubSpotSource {
   constructor(private cfg: HubSpotConfig) {}
 
   async request<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
-    const res = await (this.cfg.fetch ?? fetch)(`${HUBSPOT_API}${path}`, {
-      method: init.method ?? "GET",
-      headers: { authorization: `Bearer ${this.cfg.accessToken}`, accept: "application/json", ...(init.body ? { "content-type": "application/json" } : {}) },
-      body: init.body ? JSON.stringify(init.body) : undefined,
-    });
+    let res: Response;
+    // HubSpot rate-limits per second (search is the tightest), so back off and retry a 429 a few times.
+    for (let attempt = 0; ; attempt++) {
+      res = await (this.cfg.fetch ?? fetch)(`${HUBSPOT_API}${path}`, {
+        method: init.method ?? "GET",
+        headers: { authorization: `Bearer ${this.cfg.accessToken}`, accept: "application/json", ...(init.body ? { "content-type": "application/json" } : {}) },
+        body: init.body ? JSON.stringify(init.body) : undefined,
+      });
+      if (res.status !== 429 || attempt >= 5) break;
+      const wait = Number(res.headers.get("retry-after"));
+      await new Promise((r) => setTimeout(r, Number.isFinite(wait) && wait > 0 ? wait * 1000 : 1000 * 2 ** attempt));
+    }
     if (!res.ok) {
       let detail = "";
       try {
