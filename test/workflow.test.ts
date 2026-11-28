@@ -1,0 +1,88 @@
+import { readFileSync } from "node:fs";
+import { beforeEach, describe, expect, it } from "vitest";
+import { parsePolicy } from "../src/domain/policy";
+import { verifyAuditChain } from "../src/store/audit";
+import { confirmTerms, decideCorrection, markPosted, runReview, saveDraftTerms, type Actor } from "../src/store/workflow";
+import { AS_OF, SCENARIOS } from "../evals/scenarios";
+import { makeD1 } from "./d1-shim";
+
+const policy = parsePolicy(readFileSync("policy/review-policy.yaml", "utf8"));
+const bluebird = SCENARIOS.find((s) => s.id === "s02")!; // $1,152 missed increase -> controller
+const specialist: Actor = { email: "sam@example.com", role: "billing_specialist" };
+const controller: Actor = { email: "casey@example.com", role: "controller" };
+const okCheck = { quotes: [{ path: "items[0]", quote: "x", found: true }], problems: [] };
+
+let db: D1Database;
+beforeEach(() => {
+  db = makeD1();
+});
+
+async function confirmedBluebird(by: Actor = specialist) {
+  const draft = await saveDraftTerms(db, bluebird.terms[0]!, { draftedBy: "claude-opus-5-5", check: okCheck, actor: by });
+  await confirmTerms(db, draft.contractId, draft.version, by);
+}
+
+describe("terms", () => {
+  it("won't confirm a draft whose quotes aren't in the contract", async () => {
+    const bad = { quotes: [{ path: "escalators[0]", quote: "made up", found: false }], problems: ["escalators[0]: not found"] };
+    const d = await saveDraftTerms(db, bluebird.terms[0]!, { draftedBy: "claude-opus-5-5", check: bad, actor: specialist });
+    await expect(confirmTerms(db, d.contractId, d.version, specialist, { acknowledgeProblems: true })).rejects.toThrow(/isn't in the contract/);
+  });
+
+  it("needs open problems acknowledged", async () => {
+    const check = { ...okCheck, problems: ["1 term(s) need a person's decision"] };
+    const d = await saveDraftTerms(db, bluebird.terms[0]!, { draftedBy: "claude-opus-5-5", check, actor: specialist });
+    await expect(confirmTerms(db, d.contractId, d.version, specialist)).rejects.toThrow(/acknowledged/);
+    await expect(confirmTerms(db, d.contractId, d.version, specialist, { acknowledgeProblems: true })).resolves.toBeTruthy();
+  });
+
+  it("supersedes the previous confirmed version", async () => {
+    await confirmedBluebird();
+    const d2 = await saveDraftTerms(db, bluebird.terms[0]!, { draftedBy: specialist.email, check: okCheck, actor: specialist });
+    await confirmTerms(db, d2.contractId, d2.version, specialist);
+    const { results } = await db.prepare("SELECT version, status FROM contract_terms ORDER BY version").all<{ version: number; status: string }>();
+    expect(results).toEqual([{ version: 1, status: "superseded" }, { version: 2, status: "confirmed" }]);
+  });
+});
+
+describe("corrections", () => {
+  it("routes by size, enforces authority and segregation of duties, and only posts approved ones", async () => {
+    await confirmedBluebird(specialist);
+    const { correctionIds, result } = await runReview(db, { customerId: "cus-s02", invoices: bluebird.invoices, policy, asOf: AS_OF, actor: specialist });
+    expect(result.leakCents).toBe(115200);
+    expect(correctionIds).toHaveLength(1);
+    const id = correctionIds[0]!;
+
+    await expect(markPosted(db, id, "QBO-1", controller)).rejects.toThrow(/Only approved/);
+    await expect(decideCorrection(db, id, "approve", specialist, policy)).rejects.toThrow(/controller role/);
+    await expect(decideCorrection(db, id, "reject", controller, policy)).rejects.toThrow(/reason/);
+
+    const approved = await decideCorrection(db, id, "approve", controller, policy, "Checked against the order form");
+    expect(approved.status).toBe("approved");
+    await expect(decideCorrection(db, id, "approve", controller, policy)).rejects.toThrow(/already approved/);
+    expect((await markPosted(db, id, "QBO-1", controller)).status).toBe("posted");
+  });
+
+  it("stops the person who confirmed the terms from approving", async () => {
+    await confirmedBluebird(controller);
+    const { correctionIds } = await runReview(db, { customerId: "cus-s02", invoices: bluebird.invoices, policy, asOf: AS_OF, actor: specialist });
+    await expect(decideCorrection(db, correctionIds[0]!, "approve", controller, policy)).rejects.toThrow(/someone else/);
+  });
+});
+
+describe("audit log", () => {
+  it("chains every step and detects tampering", async () => {
+    await confirmedBluebird();
+    await runReview(db, { customerId: "cus-s02", invoices: bluebird.invoices, policy, asOf: AS_OF, actor: specialist });
+    const ok = await verifyAuditChain(db);
+    expect(ok).toEqual({ ok: true, events: 3 });
+
+    await expect(db.prepare("UPDATE audit_events SET actor = 'mallory' WHERE seq = 1").run()).rejects.toThrow(/append-only/);
+    await expect(db.prepare("DELETE FROM audit_events").run()).rejects.toThrow(/append-only/);
+
+    // Someone with raw database access drops the trigger and edits history: the chain shows it.
+    const raw = (db as unknown as { _raw: import("node:sqlite").DatabaseSync })._raw;
+    raw.exec("DROP TRIGGER audit_no_update; UPDATE audit_events SET actor = 'mallory' WHERE seq = 2;");
+    expect(await verifyAuditChain(db)).toEqual({ ok: false, events: 3, brokenAt: 2 });
+  });
+});

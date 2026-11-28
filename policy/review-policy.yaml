@@ -28,6 +28,11 @@ coverage:
   # An expected invoice is "missing" once this many days past the period end.
   missing_invoice_grace_days: 10
 
+controls:
+  # The person who confirmed a contract's terms can't also approve corrections
+  # drawn from them. Set to false for very small teams, and the audit log will show it.
+  segregation_of_duties: true
+
 # Who approves a correction, by its total.
 # Credits (money we owe back) follow the same bands.
 approval_bands:

@@ -18,6 +18,9 @@ export const PolicySchema = z.object({
   coverage: z.object({
     missing_invoice_grace_days: z.number().int().min(0),
   }),
+  controls: z.object({
+    segregation_of_duties: z.boolean(),
+  }),
   approval_bands: z
     .array(z.object({ role: Role, max_cents: z.number().int().positive().optional() }))
     .min(1)
