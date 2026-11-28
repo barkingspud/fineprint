@@ -161,7 +161,7 @@ describe("QuickBooks connection", () => {
   const env = { QBO_CLIENT_ID: "id", QBO_CLIENT_SECRET: "secret", QBO_TOKEN_KEY: key };
   const controller = { email: "casey@example.com", role: "controller" as const };
   const tokenFetch = (async () =>
-    new Response(JSON.stringify({ access_token: "a1", refresh_token: "r1", expires_in: 3600 }), { status: 200 })) as unknown as typeof fetch;
+    new Response(JSON.stringify({ access_token: "a1", refresh_token: "refresh-token-plaintext", expires_in: 3600 }), { status: 200 })) as unknown as typeof fetch;
 
   it("only a controller or above can connect, and the state must be theirs", async () => {
     const db = makeD1();
@@ -180,8 +180,9 @@ describe("QuickBooks connection", () => {
     const url = new URL(await startConnect(db, env, "https://app/cb", controller));
     await finishConnect(db, env, { code: "c", state: url.searchParams.get("state"), realmId: "9341" }, "https://app/cb", controller, tokenFetch);
     const row = await db.prepare("SELECT * FROM qbo_connection").first<Record<string, string>>();
-    expect(row!.tokens_ciphertext).not.toContain("r1");
-    expect((await new D1TokenStore(db, key).load())!.refreshToken).toBe("r1");
+    expect(row!.tokens_ciphertext).not.toContain("refresh-token-plaintext");
+    expect(atob(row!.tokens_ciphertext)).not.toContain("refresh-token-plaintext");
+    expect((await new D1TokenStore(db, key).load())!.refreshToken).toBe("refresh-token-plaintext");
     const otherKey = btoa(String.fromCharCode(...new Uint8Array(32)));
     await expect(new D1TokenStore(db, otherKey).load()).rejects.toThrow();
     expect((await connectionStatus(db)).realmId).toBe("9341");
