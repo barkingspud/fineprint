@@ -7,6 +7,9 @@
  */
 import policyYaml from "../../policy/review-policy.yaml";
 import { DEMO_SCENARIOS, DemoBillingSource } from "../billing/demo";
+import { NameMatchedDemoContracts } from "../billing/matched";
+import { QboBillingSource, QboError } from "../billing/qbo";
+import { connectionStatus, finishConnect, qboConfig, qboConfigured, startConnect, type QboEnv } from "../billing/qbo-store";
 import type { BillingSource, ContextSource, ContractSource } from "../billing/source";
 import { parsePolicy } from "../domain/policy";
 import type { ContractTerms } from "../domain/types";
@@ -34,13 +37,15 @@ import { APP_HTML } from "./ui";
 import { callerEmail, type AccessEnv } from "./access";
 import { pickConfirmedTerms } from "../engine/review";
 
-function demoTerms(customerId: string, contractId: string): ContractTerms | undefined {
+async function demoTerms(customerId: string, contractId: string): Promise<ContractTerms | undefined> {
   const sc = DEMO_SCENARIOS.find((s) => `cus-${s.id}` === customerId);
   const t = sc && pickConfirmedTerms(sc.terms);
   return t && t.contractId === contractId ? structuredClone(t) : undefined;
 }
 
-export interface Env extends AccessEnv {
+export interface Env extends AccessEnv, QboEnv {
+  /** "demo" (default) or "quickbooks". */
+  BILLING_SOURCE?: string;
   DB: D1Database;
   /** JSON map of email to role, e.g. {"sam@example.com":"billing_specialist"}. Unlisted users are viewers. */
   ROLES?: string;
@@ -66,10 +71,23 @@ async function actorFrom(req: Request, env: Env): Promise<Actor | undefined> {
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data, null, 2), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
-function sources(_env: Env): { billing: BillingSource; contracts: ContractSource; crm: ContextSource } {
-  // QuickBooks and HubSpot sources plug in here once connected.
+interface Sources {
+  billing: BillingSource;
+  contracts: ContractSource;
+  crm: ContextSource;
+  /** Golden-set terms for trying the flow without contract reading, when the customer is a demo one. */
+  demoTerms: (customerId: string, contractId: string) => Promise<ContractTerms | undefined>;
+}
+
+function sources(env: Env): Sources {
+  if (env.BILLING_SOURCE === "quickbooks") {
+    // Invoices and credit memos from QuickBooks; contracts and notes from the demo set by name until a CRM is connected.
+    const qbo = new QboBillingSource(qboConfig(env.DB, env));
+    const matched = new NameMatchedDemoContracts(qbo);
+    return { billing: qbo, contracts: matched, crm: matched, demoTerms: (c, k) => matched.demoTerms(c, k) };
+  }
   const demo = new DemoBillingSource();
-  return { billing: demo, contracts: demo, crm: demo };
+  return { billing: demo, contracts: demo, crm: demo, demoTerms };
 }
 
 export default {
@@ -86,13 +104,24 @@ export default {
 
     const actor = await actorFrom(req, env);
     if (!actor) return json({ error: "Sign in through Cloudflare Access." }, 401);
-    const { billing, contracts, crm } = sources(env);
+    const { billing, contracts, crm, demoTerms } = sources(env);
     const body = async <T>() => (req.method === "POST" ? ((await req.json().catch(() => ({}))) as T) : ({} as T));
     const parts = path.split("/").filter(Boolean).slice(1); // after "api"
 
     try {
       // GET /api/me
       if (parts[0] === "me") return json({ ...actor, policyVersion: policy.version, source: billing.name });
+
+      // QuickBooks connection: status, start (controller or above), and Intuit's redirect back.
+      if (parts[0] === "quickbooks") {
+        const redirectUri = `${url.origin}/api/quickbooks/callback`;
+        if (parts[1] === "status") return json({ configured: qboConfigured(env), active: env.BILLING_SOURCE === "quickbooks", ...(await connectionStatus(env.DB)) });
+        if (parts[1] === "connect" && req.method === "POST") return json({ url: await startConnect(env.DB, env, redirectUri, actor) });
+        if (parts[1] === "callback") {
+          await finishConnect(env.DB, env, { code: url.searchParams.get("code"), state: url.searchParams.get("state"), realmId: url.searchParams.get("realmId") }, redirectUri, actor);
+          return Response.redirect(`${url.origin}/#/settings`, 302);
+        }
+      }
 
       // GET /api/policy
       if (parts[0] === "policy") return json(policy);
@@ -144,8 +173,7 @@ export default {
           const contract = (await contracts.listContracts(customerId)).find((c) => c.contractId === contractId);
           if (!contract) throw new WorkflowError("No such contract.", 404);
           if (mode === "demo") {
-            if (billing.name !== "demo") throw new WorkflowError("Demo drafts are only available with the demo data.", 400);
-            const golden = demoTerms(customerId, contractId);
+            const golden = await demoTerms(customerId, contractId);
             if (!golden) throw new WorkflowError("No demo terms for this contract.", 404);
             const check = checkTermsQuotes(contract.documents.map((d) => d.text).join("\n\n"), golden);
             const saved = await saveDraftTerms(env.DB, golden, { draftedBy: "demo-golden-set", check, actor });
@@ -252,6 +280,7 @@ export default {
       return json({ error: "Not found" }, 404);
     } catch (e) {
       if (e instanceof WorkflowError) return json({ error: e.message }, e.status);
+      if (e instanceof QboError) return json({ error: e.message }, e.status === 409 ? 409 : 502);
       console.error(e);
       return json({ error: "Something went wrong. It has been logged." }, 500);
     }

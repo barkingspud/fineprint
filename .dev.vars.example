@@ -1,4 +1,9 @@
 # Copy to .dev.vars for local development. .dev.vars is ignored by Git.
 DEV_USER=sam@example.com
 ROLES={"sam@example.com":"billing_specialist","casey@example.com":"controller","morgan@example.com":"cfo"}
-# ANTHROPIC_API_KEY=  (only needed for "Read with Claude")
+# ANTHROPIC_API_KEY=  (only needed for "Read with Claude" and investigations)
+# QuickBooks sandbox (optional). Intuit app redirect URI: http://localhost:8787/api/quickbooks/callback
+# BILLING_SOURCE=quickbooks
+# QBO_CLIENT_ID=
+# QBO_CLIENT_SECRET=
+# QBO_TOKEN_KEY=     (openssl rand -base64 32)

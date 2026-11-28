@@ -6,8 +6,8 @@ import type { CustomerContext } from "../investigate/types";
  * The only way Fine Print touches a billing system (QuickBooks Online, or the demo data).
  *
  * Reads are free to call. `createCorrection` is called only for a correction a
- * person has approved (see store/workflow.ts), and it creates a DRAFT in the
- * billing system, never a sent invoice: sending stays a human action there too.
+ * person has approved (see store/workflow.ts). It records the invoice or credit
+ * memo in the billing system but never emails it: sending stays a human action there.
  */
 export interface BillingSource {
   readonly name: string;

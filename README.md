@@ -102,13 +102,32 @@ In the app, open a customer, load the demo draft (or **Read with Claude** if
 the drafted correction as a controller (`X-Dev-User: casey@example.com`, or change
 `DEV_USER`). Every step lands in the audit log.
 
-To score contract reading against the golden contracts (calls the Claude API):
+To score contract reading and investigations (calls the Claude API):
 
 ```bash
-ANTHROPIC_API_KEY=... npm run eval:extraction
-ANTHROPIC_API_KEY=... npm run eval:investigations   # rules only vs rules plus agent
+FINEPRINT_ANTHROPIC_API_KEY=... npm run eval:extraction
+FINEPRINT_ANTHROPIC_API_KEY=... npm run eval:investigations   # rules only vs rules plus agent
 npm run eval:investigations -- --rules-only          # baseline, no API calls
 ```
+
+### QuickBooks Online
+
+Fine Print reads customers, items, invoices, credit memos and payments from
+QuickBooks. It writes only corrections a person has approved, as an invoice or
+credit memo that QuickBooks never emails, and each write is idempotent on the
+correction id. Tokens are stored encrypted (AES-GCM, key in a Worker secret).
+Only a controller or CFO can connect it, under **Connections** in the app.
+
+To try it on a sandbox company, load the fictional customers into it and check
+that QuickBooks round-trips them exactly:
+
+```bash
+QBO_CLIENT_ID=... QBO_CLIENT_SECRET=... QBO_REFRESH_TOKEN=... QBO_REALM_ID=... npm run qbo:seed
+```
+
+The refresh token and realm id for a first run come from Intuit's OAuth 2.0
+Playground. Until a CRM is connected, contracts and notes for QuickBooks
+customers come from the demo set, matched by customer name.
 
 ## Architecture
 
@@ -119,7 +138,7 @@ npm run eval:investigations -- --rules-only          # baseline, no API calls
 | Investigation agent | `src/investigate/` | Claude tool runner with read-only tools; verdict checked by a deterministic guard |
 | Workflow and audit | `src/store/` | Cloudflare D1; hash-chained, append-only audit table |
 | API and review screens | `src/worker/` | Cloudflare Worker behind Cloudflare Access (JWT verified) |
-| Billing and contract sources | `src/billing/` | Demo data today; QuickBooks Online and HubSpot next |
+| Billing and contract sources | `src/billing/` | Demo data or QuickBooks Online; HubSpot next |
 
 ## Status
 

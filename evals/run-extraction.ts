@@ -1,7 +1,7 @@
 /**
  * Scores the contract-reading step against the golden contracts.
  *
- *   ANTHROPIC_API_KEY=... npm run eval:extraction
+ *   FINEPRINT_ANTHROPIC_API_KEY=... npm run eval:extraction
  *
  * This calls the Claude API (about 21 requests), so it costs money and is run on
  * demand, not on every change. It reports:
@@ -14,12 +14,14 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { parsePolicy } from "../src/domain/policy";
 import { DEFAULT_MODEL, extractTerms } from "../src/extract/extract";
+import { evalClient } from "./client";
 import { contractCases } from "./contracts";
 import { SCENARIOS } from "./scenarios";
 import { compareTerms, quoteStats } from "./score-extraction";
 import { scoreAll } from "./score";
 
 const model = process.env.FINEPRINT_MODEL ?? DEFAULT_MODEL;
+const client = evalClient();
 const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 const policy = parsePolicy(readFileSync("policy/review-policy.yaml", "utf8"));
 const cases = contractCases(SCENARIOS).filter((c) => !only || only.includes(c.scenarioId));
@@ -37,7 +39,7 @@ const e2e: string[] = [];
 for (const c of cases) {
   const r = await extractTerms(
     { customerId: c.expected.customerId, contractId: c.expected.contractId, documents: c.documents, catalog: c.catalog },
-    { model },
+    { model, client },
   );
   inTok += r.usage.inputTokens;
   outTok += r.usage.outputTokens;

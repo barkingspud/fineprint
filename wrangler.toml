@@ -23,9 +23,15 @@ ROLES = '{}'
 # Cloudflare Access protects the app. Requests without a valid Access token are refused.
 ACCESS_TEAM_DOMAIN = ""   # e.g. "yourteam.cloudflareaccess.com"
 ACCESS_AUD = ""           # the Access application's AUD tag
+# "demo" or "quickbooks". With quickbooks, connect it under Connections in the app.
+BILLING_SOURCE = "demo"
+QBO_ENVIRONMENT = "sandbox"
 
 # Secrets (never in this file):
 #   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put QBO_CLIENT_ID
+#   npx wrangler secret put QBO_CLIENT_SECRET
+#   npx wrangler secret put QBO_TOKEN_KEY     # 32 random bytes, base64: openssl rand -base64 32
 # For local development put them in .dev.vars (ignored by Git), for example:
 #   DEV_USER=you@example.com
 #   ROLES={"you@example.com":"controller"}

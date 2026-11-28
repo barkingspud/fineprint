@@ -1,7 +1,7 @@
 /**
  * Compares rules only with rules plus the investigation agent.
  *
- *   ANTHROPIC_API_KEY=... npm run eval:investigations          # live agent
+ *   FINEPRINT_ANTHROPIC_API_KEY=... npm run eval:investigations          # live agent
  *   npm run eval:investigations -- --rules-only                # baseline only, no API calls
  *   npm run eval:investigations -- --gate                      # exit 1 if the gate fails
  *
@@ -16,6 +16,7 @@ import { DEFAULT_MODEL } from "../src/extract/extract";
 import { investigate } from "../src/investigate/agent";
 import { guardReport } from "../src/investigate/guard";
 import type { Investigation } from "../src/investigate/types";
+import { evalApiKey, evalClient } from "./client";
 import { contractCases } from "./contracts";
 import { INVESTIGATIONS } from "./investigations";
 import { INVESTIGATION_GATE, scoreInvestigations, type Investigator } from "./score-investigations";
@@ -38,7 +39,7 @@ const rulesInvestigator: Investigator = async (_c, x) => {
 const agentInvestigator: Investigator = async (c, x) => {
   const inv = await investigate(
     { exception: x, terms: pickConfirmedTerms(c.terms)!, documents: docs.get(c.id) ?? [], invoices: c.invoices, context: c.context },
-    { model },
+    { model, client: client! },
   ).catch((e: unknown): Investigation => {
     // A failed call is escalated, never dropped.
     const guarded = guardReport(x, undefined, { documents: [], invoices: [], context: c.context });
@@ -48,10 +49,11 @@ const agentInvestigator: Investigator = async (c, x) => {
   return inv;
 };
 
-if (!rulesOnly && !process.env.ANTHROPIC_API_KEY) {
-  console.error("ANTHROPIC_API_KEY isn't set. Use --rules-only for the baseline without API calls.");
+if (!rulesOnly && !evalApiKey()) {
+  console.error("FINEPRINT_ANTHROPIC_API_KEY isn't set. Use --rules-only for the baseline without API calls.");
   process.exit(2);
 }
+const client = rulesOnly ? undefined : evalClient();
 
 const { score, investigations } = await scoreInvestigations(cases, policy, rulesOnly ? rulesInvestigator : agentInvestigator);
 const r = score.rulesOnly;

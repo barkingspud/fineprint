@@ -65,7 +65,7 @@ export const APP_HTML = /* html */ `<!doctype html>
 <body>
 <header>
   <b>Fine Print</b>
-  <nav><a href="#/" data-nav="customers">Customers</a><a href="#/queue" data-nav="queue">Approvals</a><a href="#/audit" data-nav="audit">Audit log</a></nav>
+  <nav><a href="#/" data-nav="customers">Customers</a><a href="#/queue" data-nav="queue">Approvals</a><a href="#/audit" data-nav="audit">Audit log</a><a href="#/settings" data-nav="settings">Connections</a></nav>
   <span class="who" id="who"></span>
 </header>
 <main id="app"><p class="sub">Loading…</p></main>
@@ -217,6 +217,19 @@ async function queue() {
   }));
 }
 
+async function settings() {
+  const q = await api("/quickbooks/status");
+  const canConnect = me.role === "controller" || me.role === "cfo";
+  show(\`<h1>Connections</h1><p class="sub">Where invoices come from, and where approved corrections go.</p>
+  <div class="panel"><h2 style="margin-top:0">QuickBooks Online</h2>
+  <p>\${q.connected ? \`<span class="pill ok">connected</span> Company \${esc(q.realmId)} (\${esc(q.environment)}), connected by \${esc(q.connectedBy)} on \${esc(q.connectedAt.slice(0, 10))}.\` : '<span class="pill draft">not connected</span>'}</p>
+  <p class="note">\${q.active ? "This app reads invoices from QuickBooks." : "This app is using demo data. Set BILLING_SOURCE to quickbooks to read from QuickBooks once connected."}
+  Fine Print reads customers, items, invoices, credit memos and payments. It writes only corrections a person has approved, and never emails them.</p>
+  \${!q.configured ? '<p class="note">Not set up: the QuickBooks app keys and token key are missing.</p>' : canConnect ? \`<button class="primary" id="qbo">\${q.connected ? "Reconnect" : "Connect"} QuickBooks</button>\` : '<p class="note">A controller or CFO connects QuickBooks.</p>'}
+  </div>\`);
+  $("#qbo")?.addEventListener("click", async () => { try { const { url } = await api("/quickbooks/connect", { method: "POST" }); location.href = url; } catch (e) { fail(e); } });
+}
+
 async function audit() {
   const [events, v] = await Promise.all([api("/audit"), api("/audit/verify")]);
   show(\`<h1>Audit log</h1><p class="sub">Append-only. Each entry is chained to the one before it, so any edit to history shows up.</p>
@@ -232,6 +245,7 @@ async function route() {
     if (h.startsWith("#/c/")) await customer(decodeURIComponent(h.slice(4)));
     else if (h === "#/queue") await queue();
     else if (h === "#/audit") await audit();
+    else if (h === "#/settings") await settings();
     else await customers();
   } catch (e) { show(""); fail(e); }
 }
