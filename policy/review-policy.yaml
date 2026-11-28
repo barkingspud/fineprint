@@ -1,0 +1,43 @@
+# Fine Print review policy.
+#
+# These are the house rules for checking invoices against contracts. They are
+# versioned in Git, every review result records which version produced it,
+# and changes go through review like code.
+#
+# Fine Print only DRAFTS corrections. A person approves every one before
+# anything is sent to a customer or written to the books.
+
+version: "2026.11.28-1"
+currency: USD
+
+pricing:
+  # Price differences at or below this, per unit, are treated as rounding.
+  unit_price_tolerance_cents: 1
+  # How escalated prices are rounded at each annual step.
+  escalator_rounding: per_step_half_up
+
+corrections:
+  # Don't draft a supplemental invoice for leaks smaller than this per customer.
+  min_supplemental_cents: 2500
+  # Always draft a credit for any overbilling, however small.
+  min_credit_cents: 1
+  # Only back-bill this far. Older leaks are reported but not billed.
+  backbill_lookback_months: 12
+
+coverage:
+  # An expected invoice is "missing" once this many days past the period end.
+  missing_invoice_grace_days: 10
+
+controls:
+  # The person who confirmed a contract's terms can't also approve corrections
+  # drawn from them. Set to false for very small teams, and the audit log will show it.
+  segregation_of_duties: true
+
+# Who approves a correction, by its total.
+# Credits (money we owe back) follow the same bands.
+approval_bands:
+  - role: billing_specialist
+    max_cents: 100000      # up to $1,000
+  - role: controller
+    max_cents: 1000000     # up to $10,000
+  - role: cfo              # anything larger

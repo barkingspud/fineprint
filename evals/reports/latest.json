@@ -1,0 +1,219 @@
+{
+  "policyVersion": "2026.11.28-1",
+  "asOf": "2026-11-20",
+  "cases": [
+    {
+      "id": "s01",
+      "title": "Annual increase applied correctly",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 0,
+      "foundLeakCents": 0
+    },
+    {
+      "id": "s02",
+      "title": "Annual increase never applied",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 115200,
+      "foundLeakCents": 115200
+    },
+    {
+      "id": "s03",
+      "title": "Introductory discount left on",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 302400,
+      "foundLeakCents": 302400
+    },
+    {
+      "id": "s04",
+      "title": "Volume tiers billed correctly",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 0,
+      "foundLeakCents": 0
+    },
+    {
+      "id": "s05",
+      "title": "Wrong volume tier",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 21600,
+      "foundLeakCents": 21600
+    },
+    {
+      "id": "s06",
+      "title": "Minimum commitment with true-ups billed",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 0,
+      "foundLeakCents": 0
+    },
+    {
+      "id": "s07",
+      "title": "Minimum shortfall not billed",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 45000,
+      "foundLeakCents": 45000
+    },
+    {
+      "id": "s08",
+      "title": "Missing invoice, with a minimum",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 180000,
+      "foundLeakCents": 180000
+    },
+    {
+      "id": "s09",
+      "title": "Missing invoice, no minimum",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 0,
+      "foundLeakCents": 0
+    },
+    {
+      "id": "s10",
+      "title": "Overbilled: increase too large",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 0,
+      "foundLeakCents": 0
+    },
+    {
+      "id": "s11",
+      "title": "Unauthorised invoice discount",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 36000,
+      "foundLeakCents": 36000
+    },
+    {
+      "id": "s12",
+      "title": "Item not in the contract",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 0,
+      "foundLeakCents": 0
+    },
+    {
+      "id": "s13",
+      "title": "Billed after the contract ended",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 0,
+      "foundLeakCents": 0
+    },
+    {
+      "id": "s14",
+      "title": "Auto-renewed contract, two increases",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 0,
+      "foundLeakCents": 0
+    },
+    {
+      "id": "s15",
+      "title": "Quarterly billing, correct",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 0,
+      "foundLeakCents": 0
+    },
+    {
+      "id": "s16",
+      "title": "Old leak outside the back-billing window",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 59400,
+      "foundLeakCents": 59400
+    },
+    {
+      "id": "s17",
+      "title": "Leak too small to bill",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 30,
+      "foundLeakCents": 30
+    },
+    {
+      "id": "s18",
+      "title": "Terms not yet confirmed",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 0,
+      "foundLeakCents": 0
+    },
+    {
+      "id": "s19",
+      "title": "Corrected terms supersede the first draft",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 0,
+      "foundLeakCents": 0
+    },
+    {
+      "id": "s20",
+      "title": "Rounding across two increases",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 0,
+      "foundLeakCents": 0
+    },
+    {
+      "id": "s21",
+      "title": "Discount left on, then increase missed too",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 166000,
+      "foundLeakCents": 166000
+    },
+    {
+      "id": "s22",
+      "title": "Underbilled one item, overbilled another",
+      "pass": true,
+      "problems": [],
+      "expectedLeakCents": 200000,
+      "foundLeakCents": 200000
+    }
+  ],
+  "monetary": {
+    "expected": 50,
+    "found": 50,
+    "falsePositives": 0,
+    "diagnosedCorrectly": 50
+  },
+  "leaks": {
+    "expected": 41,
+    "found": 41,
+    "recall": 1
+  },
+  "overbills": {
+    "expected": 9,
+    "found": 9,
+    "missed": 0
+  },
+  "review": {
+    "expected": 5,
+    "found": 5,
+    "falsePositives": 0
+  },
+  "corrections": {
+    "expected": 11,
+    "matched": 11,
+    "falseCorrections": 0,
+    "missedCorrections": 0
+  },
+  "dollars": {
+    "expectedLeakCents": 1125630,
+    "foundLeakCents": 1125630,
+    "expectedOverbillCents": 33600,
+    "foundOverbillCents": 33600
+  },
+  "gate": {
+    "pass": true,
+    "reasons": []
+  }
+}
