@@ -181,7 +181,7 @@ describe("QuickBooks connection", () => {
     await finishConnect(db, env, { code: "c", state: url.searchParams.get("state"), realmId: "9341" }, "https://app/cb", controller, tokenFetch);
     const row = await db.prepare("SELECT * FROM qbo_connection").first<Record<string, string>>();
     expect(row!.tokens_ciphertext).not.toContain("refresh-token-plaintext");
-    expect(atob(row!.tokens_ciphertext)).not.toContain("refresh-token-plaintext");
+    expect(atob(row!.tokens_ciphertext!)).not.toContain("refresh-token-plaintext");
     expect((await new D1TokenStore(db, key).load())!.refreshToken).toBe("refresh-token-plaintext");
     const otherKey = btoa(String.fromCharCode(...new Uint8Array(32)));
     await expect(new D1TokenStore(db, otherKey).load()).rejects.toThrow();
