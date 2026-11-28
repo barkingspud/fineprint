@@ -35,10 +35,21 @@ export class NameMatchedDemoContracts implements ContractSource, ContextSource {
     return contractCases([sc]).map((c) => ({ contractId: c.expected.contractId, documents: c.documents }));
   }
 
-  /** The golden terms for a matched customer, re-keyed to the QuickBooks customer id. */
-  async demoTerms(customerId: string, contractId: string): Promise<ContractTerms | undefined> {
+  /**
+   * The golden terms for a matched customer, re-keyed to the billing customer id.
+   * With `anyContract`, they're also re-keyed to the given contract id (for contracts
+   * that live in a CRM under their own ids).
+   */
+  async demoTerms(customerId: string, contractId: string, anyContract = false): Promise<ContractTerms | undefined> {
     const t = pickConfirmedTerms((await this.scenarioFor(customerId))?.terms ?? []);
-    return t && t.contractId === contractId ? { ...structuredClone(t), customerId } : undefined;
+    if (!t || (!anyContract && t.contractId !== contractId)) return undefined;
+    return { ...structuredClone(t), customerId, contractId };
+  }
+
+  /** The names a billing customer goes by, for matching to a CRM company. */
+  async customerNames(customerId: string): Promise<string[]> {
+    const c = (await (this.customers ??= this.qbo.listCustomers())).find((x) => x.id === customerId);
+    return c ? [c.name, ...c.aliases] : [];
   }
 
   async customerContext(customerId: string): Promise<CustomerContext> {

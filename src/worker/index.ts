@@ -8,6 +8,7 @@
 import policyYaml from "../../policy/review-policy.yaml";
 import { DEMO_SCENARIOS, DemoBillingSource } from "../billing/demo";
 import { NameMatchedDemoContracts } from "../billing/matched";
+import { HubSpotError, HubSpotSource } from "../billing/hubspot";
 import { QboBillingSource, QboError } from "../billing/qbo";
 import { connectionStatus, finishConnect, qboConfig, qboConfigured, startConnect, type QboEnv } from "../billing/qbo-store";
 import type { BillingSource, ContextSource, ContractSource } from "../billing/source";
@@ -46,6 +47,8 @@ async function demoTerms(customerId: string, contractId: string): Promise<Contra
 export interface Env extends AccessEnv, QboEnv {
   /** "demo" (default) or "quickbooks". */
   BILLING_SOURCE?: string;
+  /** Secret. With BILLING_SOURCE=quickbooks, contracts and notes come from HubSpot when this is set. */
+  HUBSPOT_ACCESS_TOKEN?: string;
   DB: D1Database;
   /** JSON map of email to role, e.g. {"sam@example.com":"billing_specialist"}. Unlisted users are viewers. */
   ROLES?: string;
@@ -84,6 +87,18 @@ function sources(env: Env): Sources {
     // Invoices and credit memos from QuickBooks; contracts and notes from the demo set by name until a CRM is connected.
     const qbo = new QboBillingSource(qboConfig(env.DB, env));
     const matched = new NameMatchedDemoContracts(qbo);
+    if (env.HUBSPOT_ACCESS_TOKEN) {
+      // Contracts and notes from HubSpot; credit memos from QuickBooks; usage from the demo set until metering is connected.
+      const hs = new HubSpotSource({ accessToken: env.HUBSPOT_ACCESS_TOKEN, customerNames: (id) => matched.customerNames(id) });
+      const crm: ContextSource = {
+        name: "hubspot+quickbooks",
+        async customerContext(id) {
+          const [records, billingRecords, demo] = await Promise.all([hs.crmRecords(id), qbo.billingRecords(id), matched.customerContext(id)]);
+          return { crm: records, billingRecords, usage: demo.usage };
+        },
+      };
+      return { billing: qbo, contracts: hs, crm, demoTerms: (c, k) => matched.demoTerms(c, k, true) };
+    }
     return { billing: qbo, contracts: matched, crm: matched, demoTerms: (c, k) => matched.demoTerms(c, k) };
   }
   const demo = new DemoBillingSource();
@@ -280,6 +295,7 @@ export default {
       return json({ error: "Not found" }, 404);
     } catch (e) {
       if (e instanceof WorkflowError) return json({ error: e.message }, e.status);
+      if (e instanceof HubSpotError) return json({ error: e.message }, 502);
       if (e instanceof QboError) return json({ error: e.message }, e.status === 409 ? 409 : 502);
       console.error(e);
       return json({ error: "Something went wrong. It has been logged." }, 500);

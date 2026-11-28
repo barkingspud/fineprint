@@ -32,6 +32,7 @@ QBO_ENVIRONMENT = "sandbox"
 #   npx wrangler secret put QBO_CLIENT_ID
 #   npx wrangler secret put QBO_CLIENT_SECRET
 #   npx wrangler secret put QBO_TOKEN_KEY     # 32 random bytes, base64: openssl rand -base64 32
+#   npx wrangler secret put HUBSPOT_ACCESS_TOKEN   # contracts and notes from HubSpot
 # For local development put them in .dev.vars (ignored by Git), for example:
 #   DEV_USER=you@example.com
 #   ROLES={"you@example.com":"controller"}

@@ -15,6 +15,7 @@
     "eval:extraction": "tsx evals/run-extraction.ts",
     "eval:investigations": "tsx evals/run-investigations.ts",
     "qbo:seed": "tsx scripts/qbo-seed.ts",
+    "hubspot:seed": "tsx scripts/hubspot-seed.ts",
     "fixtures": "tsx evals/generate.ts",
     "db:migrate:local": "wrangler d1 migrations apply fineprint --local"
   },

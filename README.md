@@ -126,8 +126,30 @@ QBO_CLIENT_ID=... QBO_CLIENT_SECRET=... QBO_REFRESH_TOKEN=... QBO_REALM_ID=... n
 ```
 
 The refresh token and realm id for a first run come from Intuit's OAuth 2.0
-Playground. Until a CRM is connected, contracts and notes for QuickBooks
-customers come from the demo set, matched by customer name.
+Playground.
+
+### HubSpot
+
+With `HUBSPOT_ACCESS_TOKEN` set (the static access token of a privately
+distributed HubSpot app with companies, contacts and deals scopes; notes are read
+under those), contracts and notes come from HubSpot; otherwise they come from
+the demo set, matched to QuickBooks customers by name. Fine Print only reads
+HubSpot. The layout it expects:
+
+| In HubSpot | Fine Print reads it as |
+|---|---|
+| A company with the billing customer's name | The customer |
+| A deal on that company | A contract (`hs-<deal id>`) |
+| A note on the deal starting `[Signed contract] <title>` | A signed contract document |
+| A note starting `[Signed side letter] <title>` | A signed side letter, which can explain an exception |
+| Any other note (`[Email] ...` for email summaries) | A note, which can raise questions but never explain money away |
+
+The `[Signed ...]` markers are a convention, so limit who can write them. To load
+the demo customers into a developer test account and check they read back exactly:
+
+```bash
+HUBSPOT_ACCESS_TOKEN=... npm run hubspot:seed
+```
 
 ## Architecture
 
@@ -138,14 +160,14 @@ customers come from the demo set, matched by customer name.
 | Investigation agent | `src/investigate/` | Claude tool runner with read-only tools; verdict checked by a deterministic guard |
 | Workflow and audit | `src/store/` | Cloudflare D1; hash-chained, append-only audit table |
 | API and review screens | `src/worker/` | Cloudflare Worker behind Cloudflare Access (JWT verified) |
-| Billing and contract sources | `src/billing/` | Demo data or QuickBooks Online; HubSpot next |
+| Billing and contract sources | `src/billing/` | Demo data, QuickBooks Online, HubSpot |
 
 ## Status
 
 Working: review engine, golden set and gate, contract reading, the investigation
 agent, the confirm and approve workflow with stale-approval checks, the money
-ledger, the audit log and the review screens on demo data. Next: QuickBooks
-Online sandbox and HubSpot connectors, and live extraction and investigation scores.
+ledger, the audit log, the review screens, and the QuickBooks Online and HubSpot
+connectors. Next: a live HubSpot load and deployment.
 
 ## Security
 

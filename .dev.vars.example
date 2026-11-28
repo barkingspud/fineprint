@@ -7,3 +7,4 @@ ROLES={"sam@example.com":"billing_specialist","casey@example.com":"controller","
 # QBO_CLIENT_ID=
 # QBO_CLIENT_SECRET=
 # QBO_TOKEN_KEY=     (openssl rand -base64 32)
+# HUBSPOT_ACCESS_TOKEN=   (private app token; contracts and notes come from HubSpot when set)
