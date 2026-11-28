@@ -114,12 +114,20 @@ export async function confirmTerms(
 
   const at = now();
   const terms: ContractTerms = { ...JSON.parse(row.terms_json), status: "confirmed", confirmedBy: actor.email, confirmedAt: at };
+  const staled = await db
+    .prepare("SELECT id FROM corrections WHERE contract_id = ? AND status IN ('pending', 'approved') AND terms_version <> ?")
+    .bind(contractId, version)
+    .all<{ id: string }>();
+  const staleReason = `Terms for ${contractId} changed to v${version} after this correction was drafted. Run the review again.`;
   await db.batch([
     db
       .prepare(
         "UPDATE contract_terms SET status = 'superseded', terms_json = json_set(terms_json, '$.status', 'superseded') WHERE contract_id = ? AND status = 'confirmed'",
       )
       .bind(contractId),
+    db
+      .prepare("UPDATE corrections SET status = 'stale', stale_reason = ? WHERE contract_id = ? AND status IN ('pending', 'approved') AND terms_version <> ?")
+      .bind(staleReason, contractId, version),
     db
       .prepare("UPDATE contract_terms SET status = 'confirmed', terms_json = ?, confirmed_by = ?, confirmed_at = ? WHERE contract_id = ? AND version = ?")
       .bind(JSON.stringify(terms), actor.email, at, contractId, version),
@@ -128,9 +136,12 @@ export async function confirmTerms(
     actor: actor.email,
     action: "terms.confirmed",
     subject: `${contractId}@v${version}`,
-    detail: { acknowledgedProblems: open },
+    detail: { acknowledgedProblems: open, staledCorrections: staled.results.map((r) => r.id) },
     at,
   });
+  for (const { id } of staled.results) {
+    await appendAudit(db, { actor: actor.email, action: "correction.stale", subject: id, detail: { reason: staleReason }, at });
+  }
   return terms;
 }
 
@@ -147,8 +158,9 @@ export async function listTerms(db: D1Database, customerId: string): Promise<Con
 export interface StoredCorrection {
   id: string;
   runId: string;
-  status: "pending" | "approved" | "rejected" | "posted";
+  status: "pending" | "approved" | "rejected" | "posted" | "stale";
   draft: CorrectionDraft;
+  staleReason?: string;
   decidedBy?: string;
   decidedAt?: string;
   decisionNote?: string;
@@ -179,10 +191,10 @@ export async function runReview(
     stmts.push(
       db
         .prepare(
-          `INSERT INTO corrections (id, run_id, customer_id, type, total_cents, approver_role, status, draft_json, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, 'pending', ?, ?)`,
+          `INSERT INTO corrections (id, run_id, customer_id, contract_id, terms_version, policy_version, type, total_cents, approver_role, status, draft_json, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`,
         )
-        .bind(id, runId, input.customerId, c.type, c.totalCents, c.approverRole, JSON.stringify(c), at),
+        .bind(id, runId, input.customerId, c.contractId, c.termsVersion, c.policyVersion, c.type, c.totalCents, c.approverRole, JSON.stringify(c), at),
     );
   }
   await db.batch(stmts);
@@ -216,6 +228,7 @@ export async function getCorrection(db: D1Database, id: string): Promise<StoredC
     decidedAt: r.decided_at ?? undefined,
     decisionNote: r.decision_note ?? undefined,
     postedRef: r.posted_ref ?? undefined,
+    staleReason: r.stale_reason ?? undefined,
   };
 }
 
@@ -225,6 +238,34 @@ export async function listCorrections(db: D1Database, status?: StoredCorrection[
     : db.prepare("SELECT id FROM corrections ORDER BY created_at DESC");
   const { results } = await q.all<{ id: string }>();
   return (await Promise.all(results.map((r) => getCorrection(db, r.id)))).filter((c): c is StoredCorrection => Boolean(c));
+}
+
+/**
+ * A correction is only valid against the exact terms and policy it was drafted from.
+ * If either has changed since, it's marked stale (and audited) instead of being acted on.
+ * This is checked at the moment of approval and again at posting, so an approval given
+ * before a terms change can't be used to post afterwards.
+ */
+async function assertFresh(db: D1Database, c: StoredCorrection, policy: Policy, actor: Actor): Promise<void> {
+  const current = await db
+    .prepare("SELECT version FROM contract_terms WHERE contract_id = ? AND status = 'confirmed'")
+    .bind(c.draft.contractId)
+    .first<{ version: number }>();
+  let reason: string | undefined;
+  if (!current) reason = `Terms for ${c.draft.contractId} are no longer confirmed.`;
+  else if (current.version !== c.draft.termsVersion)
+    reason = `Drafted from terms v${c.draft.termsVersion}, but v${current.version} is now confirmed.`;
+  else if (policy.version !== c.draft.policyVersion)
+    reason = `Drafted under policy ${c.draft.policyVersion}, but policy ${policy.version} is now in force.`;
+  if (!reason) return;
+
+  const at = now();
+  await db
+    .prepare("UPDATE corrections SET status = 'stale', stale_reason = ? WHERE id = ? AND status IN ('pending', 'approved')")
+    .bind(reason, c.id)
+    .run();
+  await appendAudit(db, { actor: actor.email, action: "correction.stale", subject: c.id, detail: { reason, wasStatus: c.status }, at });
+  throw new WorkflowError(`This correction is out of date: ${reason} Run the review again.`, 409);
 }
 
 /**
@@ -246,6 +287,7 @@ export async function decideCorrection(
   if (c.status !== "pending") throw new WorkflowError(`This correction is already ${c.status}.`, 409);
   requireRole(actor, c.draft.approverRole, `Deciding a ${c.draft.type.replace("_", " ")} of this size`);
   if (decision === "reject" && !note?.trim()) throw new WorkflowError("Give a reason for rejecting.");
+  await assertFresh(db, c, policy, actor);
 
   if (policy.controls.segregation_of_duties) {
     const t = await db
@@ -274,10 +316,17 @@ export async function decideCorrection(
 }
 
 /** Record that an approved correction was created in the billing system. Only approved ones can be. */
-export async function markPosted(db: D1Database, id: string, postedRef: string, actor: Actor): Promise<StoredCorrection> {
+/** Check a correction can be posted right now. Call before creating anything in the billing system. */
+export async function assertPostable(db: D1Database, id: string, policy: Policy, actor: Actor): Promise<StoredCorrection> {
   const c = await getCorrection(db, id);
   if (!c) throw new WorkflowError("No such correction.", 404);
   if (c.status !== "approved") throw new WorkflowError(`Only approved corrections can be posted; this one is ${c.status}.`, 409);
+  await assertFresh(db, c, policy, actor);
+  return c;
+}
+
+export async function markPosted(db: D1Database, id: string, postedRef: string, actor: Actor, policy: Policy): Promise<StoredCorrection> {
+  const c = await assertPostable(db, id, policy, actor);
   const at = now();
   await db.prepare("UPDATE corrections SET status = 'posted', posted_ref = ? WHERE id = ?").bind(postedRef, id).run();
   await appendAudit(db, { actor: actor.email, action: "correction.posted", subject: id, detail: { postedRef }, at });

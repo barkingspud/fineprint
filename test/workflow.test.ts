@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { parsePolicy } from "../src/domain/policy";
 import { verifyAuditChain } from "../src/store/audit";
-import { confirmTerms, decideCorrection, markPosted, runReview, saveDraftTerms, type Actor } from "../src/store/workflow";
+import { assertPostable, confirmTerms, decideCorrection, getCorrection, markPosted, runReview, saveDraftTerms, type Actor } from "../src/store/workflow";
 import { AS_OF, SCENARIOS } from "../evals/scenarios";
 import { makeD1 } from "./d1-shim";
 
@@ -53,20 +53,71 @@ describe("corrections", () => {
     expect(correctionIds).toHaveLength(1);
     const id = correctionIds[0]!;
 
-    await expect(markPosted(db, id, "QBO-1", controller)).rejects.toThrow(/Only approved/);
+    await expect(markPosted(db, id, "QBO-1", controller, policy)).rejects.toThrow(/Only approved/);
     await expect(decideCorrection(db, id, "approve", specialist, policy)).rejects.toThrow(/controller role/);
     await expect(decideCorrection(db, id, "reject", controller, policy)).rejects.toThrow(/reason/);
 
     const approved = await decideCorrection(db, id, "approve", controller, policy, "Checked against the order form");
     expect(approved.status).toBe("approved");
     await expect(decideCorrection(db, id, "approve", controller, policy)).rejects.toThrow(/already approved/);
-    expect((await markPosted(db, id, "QBO-1", controller)).status).toBe("posted");
+    expect((await markPosted(db, id, "QBO-1", controller, policy)).status).toBe("posted");
   });
 
   it("stops the person who confirmed the terms from approving", async () => {
     await confirmedBluebird(controller);
     const { correctionIds } = await runReview(db, { customerId: "cus-s02", invoices: bluebird.invoices, policy, asOf: AS_OF, actor: specialist });
     await expect(decideCorrection(db, correctionIds[0]!, "approve", controller, policy)).rejects.toThrow(/someone else/);
+  });
+});
+
+describe("stale approvals", () => {
+  async function pendingCorrection() {
+    await confirmedBluebird(specialist);
+    const { correctionIds } = await runReview(db, { customerId: "cus-s02", invoices: bluebird.invoices, policy, asOf: AS_OF, actor: specialist });
+    return correctionIds[0]!;
+  }
+  async function confirmNewVersion() {
+    const d = await saveDraftTerms(db, bluebird.terms[0]!, { draftedBy: specialist.email, check: okCheck, actor: specialist });
+    await confirmTerms(db, d.contractId, d.version, specialist);
+  }
+
+  it("marks pending corrections stale when the terms are re-confirmed", async () => {
+    const id = await pendingCorrection();
+    await confirmNewVersion();
+    const c = await getCorrection(db, id);
+    expect(c!.status).toBe("stale");
+    expect(c!.staleReason).toMatch(/changed to v2/);
+    await expect(decideCorrection(db, id, "approve", controller, policy)).rejects.toThrow(/already stale/);
+  });
+
+  it("won't post an approval given before the terms changed", async () => {
+    const id = await pendingCorrection();
+    await decideCorrection(db, id, "approve", controller, policy, "ok");
+    await confirmNewVersion();
+    expect((await getCorrection(db, id))!.status).toBe("stale");
+    await expect(markPosted(db, id, "QBO-1", controller, policy)).rejects.toThrow(/approved corrections/);
+  });
+
+  it("refuses to approve or post under a different policy version, and records why", async () => {
+    const id = await pendingCorrection();
+    const newer = { ...policy, version: "2026.12.01-1" };
+    await expect(decideCorrection(db, id, "approve", controller, newer)).rejects.toThrow(/out of date: Drafted under policy/);
+    expect((await getCorrection(db, id))!.status).toBe("stale");
+
+    const id2 = (await runReview(db, { customerId: "cus-s02", invoices: bluebird.invoices, policy, asOf: AS_OF, actor: specialist })).correctionIds[0]!;
+    await decideCorrection(db, id2, "approve", controller, policy, "ok");
+    await expect(assertPostable(db, id2, newer, controller)).rejects.toThrow(/out of date/);
+    const { results } = await db.prepare("SELECT subject FROM audit_events WHERE action = 'correction.stale'").all<{ subject: string }>();
+    expect(results.map((r) => r.subject)).toEqual([id, id2]);
+    expect(await verifyAuditChain(db)).toMatchObject({ ok: true });
+  });
+
+  it("leaves corrections drafted from the new terms alone", async () => {
+    await confirmedBluebird(specialist);
+    await confirmNewVersion();
+    const { correctionIds } = await runReview(db, { customerId: "cus-s02", invoices: bluebird.invoices, policy, asOf: AS_OF, actor: specialist });
+    const ok = await decideCorrection(db, correctionIds[0]!, "approve", controller, policy, "ok");
+    expect(ok.status).toBe("approved");
   });
 });
 

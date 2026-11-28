@@ -23,6 +23,7 @@ import {
   runReview,
   saveDraftTerms,
   WorkflowError,
+  assertPostable,
   type Actor,
   type Role,
 } from "../store/workflow";
@@ -191,7 +192,7 @@ export default {
 
       // GET /api/corrections?status=pending
       if (parts[0] === "corrections" && parts.length === 1) {
-        const status = url.searchParams.get("status") as "pending" | "approved" | "rejected" | "posted" | null;
+        const status = url.searchParams.get("status") as "pending" | "approved" | "rejected" | "posted" | "stale" | null;
         return json(await listCorrections(env.DB, status ?? undefined));
       }
       if (parts[0] === "corrections" && parts[1]) {
@@ -202,11 +203,10 @@ export default {
           return json(await decideCorrection(env.DB, id, decision, actor, policy, note));
         }
         if (parts[2] === "post" && req.method === "POST") {
-          const c = await getCorrection(env.DB, id);
-          if (!c) throw new WorkflowError("No such correction.", 404);
-          if (c.status !== "approved") throw new WorkflowError(`Only approved corrections can be posted; this one is ${c.status}.`, 409);
+          // Re-check freshness before touching the billing system, then record the posting.
+          const c = await assertPostable(env.DB, id, policy, actor);
           const { externalId } = await billing.createCorrection(c.draft, { correctionId: id, approvedBy: c.decidedBy! });
-          return json(await markPosted(env.DB, id, externalId, actor));
+          return json(await markPosted(env.DB, id, externalId, actor, policy));
         }
         const c = await getCorrection(env.DB, id);
         return c ? json(c) : json({ error: "No such correction." }, 404);

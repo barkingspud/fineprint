@@ -40,7 +40,7 @@ export const APP_HTML = /* html */ `<!doctype html>
   .leak { color: var(--leak); background: var(--leak-bg); } .overbill { color: var(--over); background: var(--over-bg); }
   .review, .draft, .pending { color: var(--warn); background: var(--warn-bg); }
   .ok, .confirmed, .approved, .posted { color: var(--ok); background: var(--ok-bg); }
-  .rejected, .superseded { color: var(--muted); background: var(--line); }
+  .rejected, .superseded, .stale { color: var(--muted); background: var(--line); }
   button { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 7px 14px; border-radius: 8px; cursor: pointer; }
   button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   button:disabled { opacity: .5; cursor: not-allowed; }
@@ -175,7 +175,7 @@ async function queue() {
     <td>\${c.draft.type === "credit_memo" ? "Credit memo" : "Supplemental invoice"}<br><span class="note">\${c.draft.lines.length} line(s), terms v\${c.draft.termsVersion}, policy <code>\${esc(c.draft.policyVersion)}</code></span>
       <details><summary class="note">Lines</summary><ul class="workings">\${c.draft.lines.map((l) => \`<li>\${money(l.amountCents)}: \${esc(l.description)}</li>\`).join("")}</ul></details></td>
     <td><a href="#/c/\${esc(c.draft.customerId)}">\${esc(c.draft.customerId)}</a></td><td>\${esc(ROLE[c.draft.approverRole])}</td>
-    <td><span class="pill \${c.status}">\${c.status}</span>\${c.decidedBy ? \`<br><span class="note">\${esc(c.decidedBy)}\${c.decisionNote ? ": " + esc(c.decisionNote) : ""}</span>\` : ""}\${c.postedRef ? \`<br><code>\${esc(c.postedRef)}</code>\` : ""}</td>
+    <td><span class="pill \${c.status}">\${c.status}</span>\${c.decidedBy ? \`<br><span class="note">\${esc(c.decidedBy)}\${c.decisionNote ? ": " + esc(c.decisionNote) : ""}</span>\` : ""}\${c.postedRef ? \`<br><code>\${esc(c.postedRef)}</code>\` : ""}\${c.staleReason ? \`<br><span class="note">\${esc(c.staleReason)}</span>\` : ""}</td>
     <td class="num">\${money(c.draft.totalCents)}</td>
     <td>\${c.status === "pending" && me.role !== "viewer" ? \`<div class="row"><button class="primary" data-a="approve" data-id="\${c.id}">Approve</button><button data-a="reject" data-id="\${c.id}">Reject</button></div>\` : c.status === "approved" && me.role !== "viewer" ? \`<button data-a="post" data-id="\${c.id}">Create draft in billing</button>\` : ""}</td></tr>\`).join("")}</table>\` : '<p class="panel">Nothing waiting.</p>'}\`);
   document.querySelectorAll("[data-a]").forEach((b) => b.addEventListener("click", async () => {
