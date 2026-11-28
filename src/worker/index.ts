@@ -1,0 +1,229 @@
+/**
+ * Fine Print on Cloudflare Workers.
+ *
+ * Identity comes from a verified Cloudflare Access token (see access.ts), and
+ * roles come from the ROLES variable. Nothing in a request body or a bare
+ * header decides who someone is or what they may do.
+ */
+import policyYaml from "../../policy/review-policy.yaml";
+import { DemoBillingSource } from "../billing/demo";
+import type { BillingSource, ContractSource } from "../billing/source";
+import { parsePolicy } from "../domain/policy";
+import type { ContractTerms } from "../domain/types";
+import { extractTerms } from "../extract/extract";
+import { checkTermsQuotes } from "../extract/verify";
+import { verifyAuditChain } from "../store/audit";
+import {
+  confirmTerms,
+  decideCorrection,
+  getCorrection,
+  listCorrections,
+  listTerms,
+  markPosted,
+  runReview,
+  saveDraftTerms,
+  WorkflowError,
+  type Actor,
+  type Role,
+} from "../store/workflow";
+import { APP_HTML } from "./ui";
+import { callerEmail, type AccessEnv } from "./access";
+import { SCENARIOS } from "../../evals/scenarios";
+import { pickConfirmedTerms } from "../engine/review";
+
+function demoTerms(customerId: string, contractId: string): ContractTerms | undefined {
+  const sc = SCENARIOS.find((s) => `cus-${s.id}` === customerId);
+  const t = sc && pickConfirmedTerms(sc.terms);
+  return t && t.contractId === contractId ? structuredClone(t) : undefined;
+}
+
+export interface Env extends AccessEnv {
+  DB: D1Database;
+  /** JSON map of email to role, e.g. {"sam@example.com":"billing_specialist"}. Unlisted users are viewers. */
+  ROLES?: string;
+  /** Secret. Set with `wrangler secret put ANTHROPIC_API_KEY`. */
+  ANTHROPIC_API_KEY?: string;
+}
+
+const policy = parsePolicy(policyYaml);
+
+async function actorFrom(req: Request, env: Env): Promise<Actor | undefined> {
+  const email = await callerEmail(req, env);
+  if (!email) return undefined;
+  let roles: Record<string, Role> = {};
+  try {
+    roles = env.ROLES ? JSON.parse(env.ROLES) : {};
+  } catch {
+    roles = {};
+  }
+  const lower = Object.fromEntries(Object.entries(roles).map(([k, v]) => [k.toLowerCase(), v]));
+  return { email, role: lower[email.toLowerCase()] ?? "viewer" };
+}
+
+const json = (data: unknown, status = 200) =>
+  new Response(JSON.stringify(data, null, 2), { status, headers: { "content-type": "application/json; charset=utf-8" } });
+
+function sources(_env: Env): { billing: BillingSource; contracts: ContractSource } {
+  // QuickBooks and HubSpot sources plug in here once connected.
+  const demo = new DemoBillingSource();
+  return { billing: demo, contracts: demo };
+}
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    const url = new URL(req.url);
+    const path = url.pathname;
+
+    if (path === "/" || path === "/index.html") {
+      return new Response(APP_HTML, {
+        headers: { "content-type": "text/html; charset=utf-8", "content-security-policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'" },
+      });
+    }
+    if (!path.startsWith("/api/")) return new Response("Not found", { status: 404 });
+
+    const actor = await actorFrom(req, env);
+    if (!actor) return json({ error: "Sign in through Cloudflare Access." }, 401);
+    const { billing, contracts } = sources(env);
+    const body = async <T>() => (req.method === "POST" ? ((await req.json().catch(() => ({}))) as T) : ({} as T));
+    const parts = path.split("/").filter(Boolean).slice(1); // after "api"
+
+    try {
+      // GET /api/me
+      if (parts[0] === "me") return json({ ...actor, policyVersion: policy.version, source: billing.name });
+
+      // GET /api/policy
+      if (parts[0] === "policy") return json(policy);
+
+      // GET /api/customers
+      if (parts[0] === "customers" && parts.length === 1) {
+        const customers = await billing.listCustomers();
+        const { results } = await env.DB.prepare(
+          `SELECT customer_id, MAX(CASE WHEN status='confirmed' THEN version END) AS confirmed,
+                  MAX(CASE WHEN status='draft' THEN version END) AS draft
+           FROM contract_terms GROUP BY customer_id`,
+        ).all<{ customer_id: string; confirmed: number | null; draft: number | null }>();
+        const runs = await env.DB.prepare(
+          "SELECT customer_id, leak_cents, overbill_cents, created_at FROM review_runs r WHERE created_at = (SELECT MAX(created_at) FROM review_runs WHERE customer_id = r.customer_id)",
+        ).all<{ customer_id: string; leak_cents: number; overbill_cents: number; created_at: string }>();
+        return json(
+          customers.map((c) => ({
+            ...c,
+            terms: results.find((r) => r.customer_id === c.id) ?? null,
+            lastRun: runs.results.find((r) => r.customer_id === c.id) ?? null,
+          })),
+        );
+      }
+
+      // /api/customers/:id/...
+      if (parts[0] === "customers" && parts[1]) {
+        const customerId = decodeURIComponent(parts[1]);
+        if (parts[2] === "terms") return json(await listTerms(env.DB, customerId));
+        if (parts[2] === "contracts") return json(await contracts.listContracts(customerId));
+        if (parts[2] === "invoices") return json(await billing.listInvoices(customerId));
+        if (parts[2] === "runs") {
+          const { results } = await env.DB.prepare("SELECT id, as_of, leak_cents, overbill_cents, terms_version, policy_version, run_by, created_at FROM review_runs WHERE customer_id = ? ORDER BY created_at DESC")
+            .bind(customerId)
+            .all();
+          return json(results);
+        }
+        // POST /api/customers/:id/review {asOf}
+        if (parts[2] === "review" && req.method === "POST") {
+          const { asOf } = await body<{ asOf?: string }>();
+          const invoices = await billing.listInvoices(customerId);
+          const out = await runReview(env.DB, { customerId, invoices, policy, asOf: asOf ?? new Date().toISOString().slice(0, 10), actor });
+          return json(out);
+        }
+        // POST /api/customers/:id/draft {contractId, mode: "read" | "demo"}
+        //   read: Claude reads the signed documents and drafts terms (needs ANTHROPIC_API_KEY)
+        //   demo: load the golden-set answer as a DRAFT, for trying the flow without an API key
+        if (parts[2] === "draft" && req.method === "POST") {
+          const { contractId, mode } = await body<{ contractId: string; mode?: "read" | "demo" }>();
+          const contract = (await contracts.listContracts(customerId)).find((c) => c.contractId === contractId);
+          if (!contract) throw new WorkflowError("No such contract.", 404);
+          if (mode === "demo") {
+            if (billing.name !== "demo") throw new WorkflowError("Demo drafts are only available with the demo data.", 400);
+            const golden = demoTerms(customerId, contractId);
+            if (!golden) throw new WorkflowError("No demo terms for this contract.", 404);
+            const check = checkTermsQuotes(contract.documents.map((d) => d.text).join("\n\n"), golden);
+            const saved = await saveDraftTerms(env.DB, golden, { draftedBy: "demo-golden-set", check, actor });
+            return json({ terms: saved, check, unresolved: [] });
+          }
+          if (!env.ANTHROPIC_API_KEY) throw new WorkflowError("Contract reading isn't set up: ANTHROPIC_API_KEY is missing.", 503);
+          const { default: Anthropic } = await import("@anthropic-ai/sdk");
+          const r = await extractTerms(
+            { customerId, contractId, documents: contract.documents, catalog: await billing.listCatalog() },
+            { client: new Anthropic({ apiKey: env.ANTHROPIC_API_KEY }) },
+          );
+          const saved = await saveDraftTerms(env.DB, r.terms, { draftedBy: r.model, check: r.check, actor });
+          return json({ terms: saved, check: r.check, unresolved: r.draft.unresolved, usage: r.usage });
+        }
+      }
+
+      // POST /api/terms  (a person enters or edits terms; quotes are checked against the contract)
+      if (parts[0] === "terms" && parts.length === 1 && req.method === "POST") {
+        const terms = await body<ContractTerms>();
+        const contract = (await contracts.listContracts(terms.customerId)).find((c) => c.contractId === terms.contractId);
+        if (!contract) throw new WorkflowError("No such contract.", 404);
+        const check = checkTermsQuotes(contract.documents.map((d) => d.text).join("\n\n"), terms);
+        return json(await saveDraftTerms(env.DB, terms, { draftedBy: actor.email, check, actor }));
+      }
+
+      // POST /api/terms/:contractId/:version/confirm {acknowledgeProblems}
+      if (parts[0] === "terms" && parts[3] === "confirm" && req.method === "POST") {
+        const { acknowledgeProblems } = await body<{ acknowledgeProblems?: boolean }>();
+        return json(await confirmTerms(env.DB, decodeURIComponent(parts[1]!), Number(parts[2]), actor, { acknowledgeProblems }));
+      }
+
+      // GET /api/terms/:contractId/:version/check
+      if (parts[0] === "terms" && parts[3] === "check") {
+        const row = await env.DB.prepare("SELECT check_json FROM contract_terms WHERE contract_id = ? AND version = ?")
+          .bind(decodeURIComponent(parts[1]!), Number(parts[2]))
+          .first<{ check_json: string | null }>();
+        return json(row?.check_json ? JSON.parse(row.check_json) : null);
+      }
+
+      // GET /api/runs/:id
+      if (parts[0] === "runs" && parts[1]) {
+        const row = await env.DB.prepare("SELECT * FROM review_runs WHERE id = ?").bind(parts[1]).first<{ result_json: string }>();
+        if (!row) throw new WorkflowError("No such run.", 404);
+        return json({ ...row, result: JSON.parse(row.result_json), result_json: undefined });
+      }
+
+      // GET /api/corrections?status=pending
+      if (parts[0] === "corrections" && parts.length === 1) {
+        const status = url.searchParams.get("status") as "pending" | "approved" | "rejected" | "posted" | null;
+        return json(await listCorrections(env.DB, status ?? undefined));
+      }
+      if (parts[0] === "corrections" && parts[1]) {
+        const id = parts[1];
+        if (parts[2] === "decision" && req.method === "POST") {
+          const { decision, note } = await body<{ decision: "approve" | "reject"; note?: string }>();
+          if (decision !== "approve" && decision !== "reject") throw new WorkflowError("decision must be approve or reject");
+          return json(await decideCorrection(env.DB, id, decision, actor, policy, note));
+        }
+        if (parts[2] === "post" && req.method === "POST") {
+          const c = await getCorrection(env.DB, id);
+          if (!c) throw new WorkflowError("No such correction.", 404);
+          if (c.status !== "approved") throw new WorkflowError(`Only approved corrections can be posted; this one is ${c.status}.`, 409);
+          const { externalId } = await billing.createCorrection(c.draft, { correctionId: id, approvedBy: c.decidedBy! });
+          return json(await markPosted(env.DB, id, externalId, actor));
+        }
+        const c = await getCorrection(env.DB, id);
+        return c ? json(c) : json({ error: "No such correction." }, 404);
+      }
+
+      // GET /api/audit, /api/audit/verify
+      if (parts[0] === "audit") {
+        if (parts[1] === "verify") return json(await verifyAuditChain(env.DB));
+        const { results } = await env.DB.prepare("SELECT * FROM audit_events ORDER BY seq DESC LIMIT 200").all();
+        return json(results);
+      }
+
+      return json({ error: "Not found" }, 404);
+    } catch (e) {
+      if (e instanceof WorkflowError) return json({ error: e.message }, e.status);
+      console.error(e);
+      return json({ error: "Something went wrong. It has been logged." }, 500);
+    }
+  },
+} satisfies ExportedHandler<Env>;

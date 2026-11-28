@@ -73,3 +73,15 @@ export function checkDraft(documentText: string, draft: DraftTerms): DraftCheck 
   }
   return { quotes, problems };
 }
+
+/** The same quote check for terms that didn't come from the model (typed in, or edited by a person). */
+export function checkTermsQuotes(documentText: string, terms: import("../domain/types").ContractTerms): DraftCheck {
+  const doc = canonical(documentText);
+  const quotes: QuoteCheck[] = [];
+  const add = (path: string, quote: string) => quotes.push({ path, quote, found: quote.trim().length > 0 && doc.includes(canonical(quote)) });
+  terms.items.forEach((t, i) => add(`items[${i}]`, t.source.quote));
+  terms.escalators.forEach((t, i) => add(`escalators[${i}]`, t.source.quote));
+  terms.discounts.forEach((t, i) => add(`discounts[${i}]`, t.source.quote));
+  terms.minimums.forEach((t, i) => add(`minimums[${i}]`, t.source.quote));
+  return { quotes, problems: quotes.filter((q) => !q.found).map((q) => `${q.path}: the quoted text isn't in the contract`) };
+}

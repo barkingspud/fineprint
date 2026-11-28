@@ -59,16 +59,41 @@ The latest report is in [`evals/reports/latest.md`](evals/reports/latest.md).
 
 ```bash
 npm install
-npm test          # unit tests, including the gate
-npm run eval      # golden set report
-npm run eval:gate # same, exits 1 if the gate fails
+npm test               # unit and workflow tests, including the gate
+npm run eval           # golden set report
+npm run eval:gate      # same, exits 1 if the gate fails
+
+cp .dev.vars.example .dev.vars
+npm run db:migrate:local
+npm run dev            # http://localhost:8787, demo data, signed in as a billing specialist
 ```
+
+In the app, open a customer, load the demo draft (or **Read with Claude** if
+`ANTHROPIC_API_KEY` is set), confirm the terms, check the invoices, then approve
+the drafted correction as a controller (`X-Dev-User: casey@example.com`, or change
+`DEV_USER`). Every step lands in the audit log.
+
+To score contract reading against the golden contracts (calls the Claude API):
+
+```bash
+ANTHROPIC_API_KEY=... npm run eval:extraction
+```
+
+## Architecture
+
+| Part | Where | Notes |
+|---|---|---|
+| Review engine | `src/engine/` | Pure TypeScript, deterministic, no I/O |
+| Contract reading | `src/extract/` | Claude with structured outputs; quotes checked against the document |
+| Workflow and audit | `src/store/` | Cloudflare D1; hash-chained, append-only audit table |
+| API and review screens | `src/worker/` | Cloudflare Worker behind Cloudflare Access (JWT verified) |
+| Billing and contract sources | `src/billing/` | Demo data today; QuickBooks Online and HubSpot next |
 
 ## Status
 
-Early. The review engine, policy and golden set work. Next: contract reading with
-Claude, the review queue and audit log on Cloudflare, and connectors for the
-QuickBooks Online sandbox and HubSpot.
+Working: review engine, golden set and gate, contract reading, the confirm and
+approve workflow, the audit log and the review screens on demo data. Next:
+QuickBooks Online sandbox and HubSpot connectors, and a live extraction score.
 
 ## Security
 

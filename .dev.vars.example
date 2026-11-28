@@ -1,0 +1,4 @@
+# Copy to .dev.vars for local development. .dev.vars is ignored by Git.
+DEV_USER=sam@example.com
+ROLES={"sam@example.com":"billing_specialist","casey@example.com":"controller","morgan@example.com":"cfo"}
+# ANTHROPIC_API_KEY=  (only needed for "Read with Claude")
