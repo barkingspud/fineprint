@@ -304,7 +304,7 @@ export const SCENARIOS: Scenario[] = [
       terms("s10", "Silverline Dental Labs", {
         effectiveDate: "2025-05-01",
         items: [{ itemCode: "CAD-LIC", description: "Design software, per licence", unit: "licence", unitPriceCents: 31000, source: q("CAD licences: $310.00 per licence per month.", "Order Form") }],
-        escalators: [{ type: "fixed_pct", pct: 3, firstIncreaseDate: "2026-05-01", appliesTo: [], source: q("Annual price increases will not exceed 3%.", "7.1") }],
+        escalators: [{ type: "fixed_pct", pct: 3, firstIncreaseDate: "2026-05-01", appliesTo: [], source: q("Fees increase by 3% on each anniversary of the Effective Date.", "7.1") }],
       }),
     ],
     invoices: monthly("s10", "2025-05", "2026-10", (m) => [line("CAD-LIC", "Design software, per licence", 5, m < "2026-05" ? 31000 : 32550)]),
