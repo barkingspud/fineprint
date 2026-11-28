@@ -15,34 +15,19 @@
  * skipped. Refuses to run against production. QuickBooks may rotate the refresh
  * token; the latest is kept in .qbo-tokens.json (ignored by Git).
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { DEMO_SCENARIOS } from "../src/billing/demo";
 import { INVESTIGATIONS } from "../evals/investigations";
 import { parsePolicy } from "../src/domain/policy";
 import { reviewCustomer } from "../src/engine/review";
-import { MemoryTokenStore, QboBillingSource, itemCode, type QboTokens } from "../src/billing/qbo";
+import { itemCode } from "../src/billing/qbo";
+import { sandboxQbo } from "./qbo-client";
 import { AS_OF } from "../evals/scenarios";
 
-const TOKEN_FILE = ".qbo-tokens.json";
 const args = process.argv.slice(2);
 const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 const checkOnly = args.includes("--check");
-const { QBO_CLIENT_ID, QBO_CLIENT_SECRET, QBO_REFRESH_TOKEN, QBO_REALM_ID } = process.env;
-if (process.env.QBO_ENVIRONMENT === "production") throw new Error("The seed script only runs against a sandbox company.");
-if (!QBO_CLIENT_ID || !QBO_CLIENT_SECRET) throw new Error("Set QBO_CLIENT_ID and QBO_CLIENT_SECRET.");
-
-let saved: QboTokens | undefined = existsSync(TOKEN_FILE) ? JSON.parse(readFileSync(TOKEN_FILE, "utf8")) : undefined;
-if (saved && QBO_REALM_ID && saved.realmId !== QBO_REALM_ID) saved = undefined;
-const initial = saved ?? (QBO_REFRESH_TOKEN && QBO_REALM_ID ? { realmId: QBO_REALM_ID, refreshToken: QBO_REFRESH_TOKEN } : undefined);
-if (!initial) throw new Error("Set QBO_REFRESH_TOKEN and QBO_REALM_ID (from Intuit's OAuth Playground).");
-
-class FileTokenStore extends MemoryTokenStore {
-  override async save(t: QboTokens) {
-    await super.save(t);
-    writeFileSync(TOKEN_FILE, JSON.stringify({ realmId: t.realmId, refreshToken: t.refreshToken }), { mode: 0o600 });
-  }
-}
-const qbo = new QboBillingSource({ clientId: QBO_CLIENT_ID, clientSecret: QBO_CLIENT_SECRET, environment: "sandbox", store: new FileTokenStore(initial) });
+const qbo = sandboxQbo();
 
 const q = (s: string) => s.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 const dollars = (c: number) => Math.round(c) / 100;

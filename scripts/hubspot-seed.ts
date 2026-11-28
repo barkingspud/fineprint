@@ -30,6 +30,8 @@ const docsFor = new Map(contractCases(scenarios).map((c) => [c.scenarioId, c]));
 const problems: string[] = [];
 
 const assoc = (id: string, typeId: number) => [{ to: { id }, types: [{ associationCategory: "HUBSPOT_DEFINED", associationTypeId: typeId }] }];
+/** Companies created this run. HubSpot's search index lags writes by a few seconds, so wait for these before reading back. */
+const created: string[] = [];
 const ts = (date: string) => `${date}T12:00:00.000Z`;
 
 async function ensureCompany(name: string): Promise<string> {
@@ -37,6 +39,7 @@ async function ensureCompany(name: string): Promise<string> {
   if (found) return found;
   const r = await hs.request<{ id: string }>("/crm/v3/objects/companies", { method: "POST", body: { properties: { name } } });
   console.log(`  company ${name} -> ${r.id}`);
+  created.push(name);
   return r.id;
 }
 
@@ -83,6 +86,13 @@ if (!checkOnly) {
       const marker = r.signed && r.kind === "side_letter" ? `${MARK.sideLetter} ` : r.kind === "email_summary" ? `${MARK.email} ` : "";
       await ensureNote("companies", company, `${marker}${r.title}`, r.body, r.date);
     }
+  }
+}
+
+for (const name of created) {
+  for (let i = 0; !(await hs.findCompany(name)); i++) {
+    if (i >= 30) throw new Error(`HubSpot search still can't find "${name}" after 60s.`);
+    await new Promise((r) => setTimeout(r, 2000));
   }
 }
 
