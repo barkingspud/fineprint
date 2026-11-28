@@ -1,0 +1,36 @@
+{
+  "name": "fineprint",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Checks what you bill against what your customers signed. The model reads the contract, a person confirms the terms, the rules check every invoice.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval": "tsx evals/run.ts",
+    "eval:gate": "tsx evals/run.ts --gate",
+    "eval:extraction": "tsx evals/run-extraction.ts",
+    "fixtures": "tsx evals/generate.ts",
+    "db:migrate:local": "wrangler d1 migrations apply fineprint --local"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261128.1",
+    "@types/node": "^26.6.11",
+    "pdf-lib": "^1.17.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.0"
+  }
+}
