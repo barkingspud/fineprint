@@ -6,14 +6,16 @@
  * header decides who someone is or what they may do.
  */
 import policyYaml from "../../policy/review-policy.yaml";
-import { DemoBillingSource } from "../billing/demo";
-import type { BillingSource, ContractSource } from "../billing/source";
+import { DEMO_SCENARIOS, DemoBillingSource } from "../billing/demo";
+import type { BillingSource, ContextSource, ContractSource } from "../billing/source";
 import { parsePolicy } from "../domain/policy";
 import type { ContractTerms } from "../domain/types";
 import { extractTerms } from "../extract/extract";
 import { checkTermsQuotes } from "../extract/verify";
 import { verifyAuditChain } from "../store/audit";
+import { investigateRun, listInvestigations } from "../store/investigations";
 import { ledger, syncCollections } from "../store/ledger";
+import { investigate } from "../investigate/agent";
 import {
   confirmTerms,
   decideCorrection,
@@ -30,11 +32,10 @@ import {
 } from "../store/workflow";
 import { APP_HTML } from "./ui";
 import { callerEmail, type AccessEnv } from "./access";
-import { SCENARIOS } from "../../evals/scenarios";
 import { pickConfirmedTerms } from "../engine/review";
 
 function demoTerms(customerId: string, contractId: string): ContractTerms | undefined {
-  const sc = SCENARIOS.find((s) => `cus-${s.id}` === customerId);
+  const sc = DEMO_SCENARIOS.find((s) => `cus-${s.id}` === customerId);
   const t = sc && pickConfirmedTerms(sc.terms);
   return t && t.contractId === contractId ? structuredClone(t) : undefined;
 }
@@ -65,10 +66,10 @@ async function actorFrom(req: Request, env: Env): Promise<Actor | undefined> {
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data, null, 2), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
-function sources(_env: Env): { billing: BillingSource; contracts: ContractSource } {
+function sources(_env: Env): { billing: BillingSource; contracts: ContractSource; crm: ContextSource } {
   // QuickBooks and HubSpot sources plug in here once connected.
   const demo = new DemoBillingSource();
-  return { billing: demo, contracts: demo };
+  return { billing: demo, contracts: demo, crm: demo };
 }
 
 export default {
@@ -85,7 +86,7 @@ export default {
 
     const actor = await actorFrom(req, env);
     if (!actor) return json({ error: "Sign in through Cloudflare Access." }, 401);
-    const { billing, contracts } = sources(env);
+    const { billing, contracts, crm } = sources(env);
     const body = async <T>() => (req.method === "POST" ? ((await req.json().catch(() => ({}))) as T) : ({} as T));
     const parts = path.split("/").filter(Boolean).slice(1); // after "api"
 
@@ -184,11 +185,30 @@ export default {
         return json(row?.check_json ? JSON.parse(row.check_json) : null);
       }
 
+      // POST /api/runs/:id/investigate: the agent looks into each exception; corrections are
+      // re-drafted from the findings that still stand. Needs ANTHROPIC_API_KEY.
+      if (parts[0] === "runs" && parts[1] && parts[2] === "investigate" && req.method === "POST") {
+        if (!env.ANTHROPIC_API_KEY) throw new WorkflowError("Investigation isn't set up: ANTHROPIC_API_KEY is missing.", 503);
+        const run = await env.DB.prepare("SELECT customer_id, contract_id FROM review_runs WHERE id = ?").bind(parts[1]).first<{ customer_id: string; contract_id: string | null }>();
+        if (!run) throw new WorkflowError("No such run.", 404);
+        const terms = pickConfirmedTerms(await listTerms(env.DB, run.customer_id));
+        if (!terms) throw new WorkflowError("No confirmed terms for this customer.", 409);
+        const [allContracts, invoices, context] = await Promise.all([
+          contracts.listContracts(run.customer_id),
+          billing.listInvoices(run.customer_id),
+          crm.customerContext(run.customer_id),
+        ]);
+        const documents = allContracts.find((c) => c.contractId === run.contract_id)?.documents ?? [];
+        const { default: Anthropic } = await import("@anthropic-ai/sdk");
+        const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+        return json(await investigateRun(env.DB, parts[1], (exception) => investigate({ exception, terms, documents, invoices, context }, { client }), policy, actor));
+      }
+
       // GET /api/runs/:id
       if (parts[0] === "runs" && parts[1]) {
         const row = await env.DB.prepare("SELECT * FROM review_runs WHERE id = ?").bind(parts[1]).first<{ result_json: string }>();
         if (!row) throw new WorkflowError("No such run.", 404);
-        return json({ ...row, result: JSON.parse(row.result_json), result_json: undefined });
+        return json({ ...row, result: JSON.parse(row.result_json), result_json: undefined, investigations: await listInvestigations(env.DB, parts[1]) });
       }
 
       // GET /api/corrections?status=pending

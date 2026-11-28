@@ -40,7 +40,8 @@ export const APP_HTML = /* html */ `<!doctype html>
   .leak { color: var(--leak); background: var(--leak-bg); } .overbill { color: var(--over); background: var(--over-bg); }
   .review, .draft, .pending { color: var(--warn); background: var(--warn-bg); }
   .ok, .confirmed, .approved, .posted { color: var(--ok); background: var(--ok-bg); }
-  .rejected, .superseded, .stale { color: var(--muted); background: var(--line); }
+  .rejected, .superseded, .stale, .explained { color: var(--muted); background: var(--line); }
+  .supported { color: var(--leak); background: var(--leak-bg); } .escalate { color: var(--warn); background: var(--warn-bg); }
   button { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 7px 14px; border-radius: 8px; cursor: pointer; }
   button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   button:disabled { opacity: .5; cursor: not-allowed; }
@@ -157,18 +158,40 @@ async function customer(id) {
     try { await api(\`/terms/\${latest.contractId}/\${latest.version}/confirm\`, { method: "POST", body: { acknowledgeProblems: $("#ack")?.checked ?? false } }); customer(id); } catch (e) { fail(e); }
   });
   $("#run")?.addEventListener("click", async () => {
-    try { const r = await api(\`/customers/\${id}/review\`, { method: "POST", body: { asOf: $("#asof").value } }); renderResult(r.result); } catch (e) { fail(e); }
+    try { const r = await api(\`/customers/\${id}/review\`, { method: "POST", body: { asOf: $("#asof").value } }); renderResult(r.result, r.runId, []); } catch (e) { fail(e); }
   });
-  document.querySelectorAll("[data-run]").forEach((a) => a.addEventListener("click", async (ev) => { ev.preventDefault(); renderResult((await api("/runs/" + a.dataset.run)).result); }));
+  document.querySelectorAll("[data-run]").forEach((a) => a.addEventListener("click", async (ev) => { ev.preventDefault(); const run = await api("/runs/" + a.dataset.run); renderResult(run.result, run.id, run.investigations); }));
 }
 
-function renderResult(r) {
+const VERDICT = { supported: "stands", explained: "explained", escalate: "needs a person" };
+function investigationsHtml(list) {
+  if (!list.length) return "";
+  return \`<h2>Investigations</h2><table><tr><th>Exception</th><th>What the records show</th><th class="num">Amount</th></tr>\${list.map((i) => \`<tr>
+    <td><span class="pill \${i.final.verdict}">\${VERDICT[i.final.verdict]}</span><br><code>\${esc(i.exception.code)}</code></td>
+    <td>\${esc(i.final.explanation)}
+      \${i.final.evidence.map((e) => \`<div class="quote">\${esc(e.quote)} <span class="note">(\${esc(e.source)} \${esc(e.ref)})</span></div>\`).join("")}
+      \${i.final.verdict === "escalate" ? \`<ul class="workings">\${i.final.questions.map((q) => "<li>" + esc(q) + "</li>").join("")}</ul>\` : ""}
+      \${i.overruled ? \`<p class="note">The checks changed the agent's verdict (\${esc(i.proposed?.verdict ?? "none")}): \${esc(i.overruled)}</p>\` : ""}</td>
+    <td class="num">\${money(i.exception.totalCents)}</td></tr>\`).join("")}</table>
+  <p class="note">Only exceptions that stand are drafted as corrections. Amounts come from the rules, never from the agent.</p>\`;
+}
+
+function renderResult(r, runId, investigations) {
   const f = r.findings;
+  const exceptions = f.some((x) => x.kind !== "review" && x.amountCents > 0);
+  const canInvestigate = runId && exceptions && !investigations.length && me.role !== "viewer";
   $("#result").innerHTML = \`<div class="kpi" style="margin-top:12px"><div><span>Under-billed</span><b>\${money(r.leakCents)}</b></div><div><span>Over-billed</span><b>\${money(r.overbillCents)}</b></div><div><span>Invoices checked</span><b>\${r.reviewedInvoiceIds.length}</b></div><div><span>Corrections drafted</span><b>\${r.corrections.length}</b></div></div>
   \${f.length ? \`<table><tr><th>Finding</th><th>Detail and evidence</th><th class="num">Amount</th></tr>\${f.map((x) => \`<tr><td><span class="pill \${x.kind}">\${x.kind === "leak" ? "under-billed" : x.kind === "overbill" ? "over-billed" : "review"}</span><br><code>\${esc(x.code)}</code></td>
     <td>\${esc(x.message)}\${x.sources.map((s) => \`<div class="quote">\${esc(s.quote)}\${s.clause ? " (" + esc(s.clause) + ")" : ""}</div>\`).join("")}\${x.workings ? \`<ul class="workings">\${x.workings.map((w) => "<li>" + esc(w) + "</li>").join("")}</ul>\` : ""}</td>
     <td class="num">\${x.amountCents ? money(x.amountCents) : ""}</td></tr>\`).join("")}</table>\` : '<p class="panel">Every invoice matches the contract.</p>'}
-  \${r.corrections.length ? '<p class="note">Drafted corrections are waiting in <a href="#/queue">Approvals</a>. Nothing is sent until an approver signs off.</p>' : ""}\`;
+  \${r.corrections.length ? '<p class="note">Drafted corrections are waiting in <a href="#/queue">Approvals</a>. Nothing is sent until an approver signs off.</p>' : ""}
+  \${canInvestigate ? '<div class="row" style="margin-top:12px"><button id="investigate">Investigate exceptions</button><span class="note">Claude checks CRM notes, side letters, credits already issued and usage, then backs each exception with evidence, explains it, or asks a person.</span></div>' : ""}
+  <div id="investigations">\${investigationsHtml(investigations ?? [])}</div>\`;
+  $("#investigate")?.addEventListener("click", async (ev) => {
+    ev.target.disabled = true; ev.target.textContent = "Investigating…";
+    try { const out = await api(\`/runs/\${runId}/investigate\`, { method: "POST" }); ev.target.parentElement.remove(); $("#investigations").innerHTML = investigationsHtml(out.investigations); }
+    catch (e) { ev.target.disabled = false; ev.target.textContent = "Investigate exceptions"; fail(e); }
+  });
 }
 
 async function queue() {

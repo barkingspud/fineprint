@@ -1,5 +1,6 @@
 import type { CorrectionDraft, Customer, IssuedInvoice } from "../domain/types";
 import type { CatalogItem, ContractDocument } from "../extract/extract";
+import type { CustomerContext } from "../investigate/types";
 
 /**
  * The only way Fine Print touches a billing system (QuickBooks Online, or the demo data).
@@ -25,4 +26,13 @@ export interface BillingSource {
 export interface ContractSource {
   readonly name: string;
   listContracts(customerId: string): Promise<{ contractId: string; documents: ContractDocument[] }[]>;
+}
+
+/**
+ * What an investigation may read beyond the contract and invoices: CRM notes and
+ * side letters (e.g. HubSpot), credit memos and adjustments already in billing, usage.
+ */
+export interface ContextSource {
+  readonly name: string;
+  customerContext(customerId: string): Promise<CustomerContext>;
 }

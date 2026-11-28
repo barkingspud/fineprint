@@ -13,6 +13,7 @@
     "eval": "tsx evals/run.ts",
     "eval:gate": "tsx evals/run.ts --gate",
     "eval:extraction": "tsx evals/run-extraction.ts",
+    "eval:investigations": "tsx evals/run-investigations.ts",
     "fixtures": "tsx evals/generate.ts",
     "db:migrate:local": "wrangler d1 migrations apply fineprint --local"
   },

@@ -30,10 +30,10 @@ export class WorkflowError extends Error {
   }
 }
 
-const now = () => new Date().toISOString();
-const newId = (prefix: string) => `${prefix}_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+export const now = () => new Date().toISOString();
+export const newId = (prefix: string) => `${prefix}_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
 
-function requireRole(actor: Actor, min: ApproverRole, what: string) {
+export function requireRole(actor: Actor, min: ApproverRole, what: string) {
   if (RANK[actor.role] < RANK[min]) {
     throw new WorkflowError(`${what} needs the ${min.replace("_", " ")} role or higher.`, 403);
   }
@@ -186,16 +186,9 @@ export async function runReview(
   ];
   const correctionIds: string[] = [];
   for (const c of result.corrections) {
-    const id = newId("cor");
+    const { id, stmt } = insertCorrection(db, runId, c, at);
     correctionIds.push(id);
-    stmts.push(
-      db
-        .prepare(
-          `INSERT INTO corrections (id, run_id, customer_id, contract_id, terms_version, policy_version, type, total_cents, approver_role, status, draft_json, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`,
-        )
-        .bind(id, runId, input.customerId, c.contractId, c.termsVersion, c.policyVersion, c.type, c.totalCents, c.approverRole, JSON.stringify(c), at),
-    );
+    stmts.push(stmt);
   }
   await db.batch(stmts);
   await appendAudit(db, {
@@ -214,6 +207,18 @@ export async function runReview(
     at,
   });
   return { runId, result, correctionIds };
+}
+
+/** A statement that inserts a pending correction, for use in a batch. */
+export function insertCorrection(db: D1Database, runId: string, c: CorrectionDraft, at: string): { id: string; stmt: D1PreparedStatement } {
+  const id = newId("cor");
+  const stmt = db
+    .prepare(
+      `INSERT INTO corrections (id, run_id, customer_id, contract_id, terms_version, policy_version, type, total_cents, approver_role, status, draft_json, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)`,
+    )
+    .bind(id, runId, c.customerId, c.contractId, c.termsVersion, c.policyVersion, c.type, c.totalCents, c.approverRole, JSON.stringify(c), at);
+  return { id, stmt };
 }
 
 export async function getCorrection(db: D1Database, id: string): Promise<StoredCorrection | undefined> {

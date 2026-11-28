@@ -52,6 +52,7 @@ export function reviewCustomer(input: ReviewInput): ReviewResult {
   for (const inv of invoices) reviewInvoice(inv, terms, policy, findings);
   reviewCoverageAndMinimums(invoices, terms, policy, asOf, findings);
 
+  noteBackbillWindow(findings, policy, asOf);
   const corrections = draftCorrections(findings, terms, policy, asOf);
   return result(input, terms, findings, corrections);
 
@@ -303,18 +304,36 @@ export function routeApprover(totalCents: number, policy: Policy): ApproverRole 
   return policy.approval_bands.find((b) => b.max_cents === undefined || totalCents <= b.max_cents)!.role;
 }
 
-function draftCorrections(findings: Finding[], terms: ContractTerms, policy: Policy, asOf: string): CorrectionDraft[] {
+function noteBackbillWindow(findings: Finding[], policy: Policy, asOf: string) {
+  const cutoff = addMonths(asOf, -policy.corrections.backbill_lookback_months);
+  for (const f of findings) {
+    if (f.kind === "leak" && f.amountCents > 0 && f.period && f.period < cutoff) {
+      f.message += ` This is outside the ${policy.corrections.backbill_lookback_months}-month back-billing window, so it isn't included in the draft.`;
+    }
+  }
+}
+
+/**
+ * Draft corrections from findings. `include` lets a caller leave findings out
+ * (for example ones an investigation explained or escalated); amounts always
+ * come from the findings themselves.
+ */
+export function draftCorrections(
+  findings: Finding[],
+  terms: ContractTerms,
+  policy: Policy,
+  asOf: string,
+  include: (f: Finding, index: number) => boolean = () => true,
+): CorrectionDraft[] {
   const cutoff = addMonths(asOf, -policy.corrections.backbill_lookback_months);
   const drafts: CorrectionDraft[] = [];
 
   const leakLines: CorrectionLine[] = [];
   const creditLines: CorrectionLine[] = [];
   findings.forEach((f, i) => {
+    if (!include(f, i)) return;
     if (f.kind === "leak" && f.amountCents > 0) {
-      if (f.period && f.period < cutoff) {
-        f.message += ` This is outside the ${policy.corrections.backbill_lookback_months}-month back-billing window, so it isn't included in the draft.`;
-        return;
-      }
+      if (f.period && f.period < cutoff) return;
       leakLines.push({ itemCode: f.itemCode ?? "ADJUSTMENT", description: f.message, amountCents: f.amountCents, findingIndex: i });
     } else if (f.kind === "overbill" && f.amountCents > 0) {
       // Money owed back is always credited, however old.

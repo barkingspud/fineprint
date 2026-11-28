@@ -22,8 +22,17 @@ A Runout Labs project, built with [The Test Pressing](https://runoutlabs.ai/meth
 3. **Check.** A deterministic rules engine works out what each invoice should have
    charged and compares it with what was billed. Every finding shows its
    arithmetic and the contract text it relies on.
-4. **Correct.** Fine Print drafts supplemental invoices for leaks and credit memos
-   for overcharges, routed to an approver by size. Nothing reaches a customer or
+4. **Investigate.** When the rules flag an exception, a bounded Claude agent reads
+   the customer's other records (side letters, CRM notes, credits and invoices
+   already in billing, usage) to find out why. It backs the exception with
+   evidence, explains it with a signed document or a record already in billing,
+   or escalates with the specific questions a person must answer. It can only
+   read, only about that customer, for at most eight steps. Deterministic checks
+   then verify every quote and refuse to let a note explain money away.
+5. **Correct.** Fine Print drafts supplemental invoices for leaks and credit memos
+   for overcharges from the exceptions that stand, routed to an approver by size.
+   A correction is tied to the terms and policy it was drafted from; if either
+   changes before it's posted, it goes stale instead of being acted on. Nothing reaches a customer or
    the books until a person approves it.
 
 What it catches today: missed annual increases, expired discounts left on, wrong
@@ -39,6 +48,9 @@ billing after a contract ended.
 | Only confirmed terms are used; corrected terms supersede earlier drafts | [`src/engine/review.ts`](src/engine/review.ts) |
 | Every money finding cites the contract and shows its workings | [`src/engine/review.ts`](src/engine/review.ts) |
 | Back-billing limited to a lookback window; overcharges are always credited | [`policy/review-policy.yaml`](policy/review-policy.yaml) |
+| The investigation agent never sets an amount; its quotes are verified and only a signed document or billing record can explain an exception away | [`src/investigate/guard.ts`](src/investigate/guard.ts) |
+| Approvals go stale if the terms or policy change after drafting | [`src/store/workflow.ts`](src/store/workflow.ts) |
+| Found, approved, posted and collected dollars reported separately | [`src/store/ledger.ts`](src/store/ledger.ts) |
 | Corrections routed to an approver by amount | [`policy/review-policy.yaml`](policy/review-policy.yaml) |
 | Release gate on a golden set, run in CI on every change | [`evals/`](evals/) |
 | Secret scan on every change; no keys in the repository | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
@@ -54,6 +66,23 @@ build if any of these slip:
 - **At least 95% of leaks found** with the right amount.
 
 The latest report is in [`evals/reports/latest.md`](evals/reports/latest.md).
+
+### Investigations
+
+A second set of 8 cases has something outside the confirmed terms that changes
+the answer: a signed side letter, a promise in a note that was never signed, a
+true-up billed on its own invoice, an overcharge already credited, a note citing
+an amendment that doesn't exist, and three real leaks the agent must leave alone.
+It compares two baselines:
+
+| | Rules only | Rules plus agent |
+|---|---|---|
+| False corrections drafted | 5 ($7,746) | target 0 |
+| Exceptions resolved or escalated correctly | 3 of 8 | target 85% or more |
+| Real exceptions explained away | 0 | must be 0 |
+
+The rules-only numbers are measured ([`evals/reports/investigations-rules-only.md`](evals/reports/investigations-rules-only.md));
+the agent column fills in when the live eval runs.
 
 ## Run it
 
@@ -77,6 +106,8 @@ To score contract reading against the golden contracts (calls the Claude API):
 
 ```bash
 ANTHROPIC_API_KEY=... npm run eval:extraction
+ANTHROPIC_API_KEY=... npm run eval:investigations   # rules only vs rules plus agent
+npm run eval:investigations -- --rules-only          # baseline, no API calls
 ```
 
 ## Architecture
@@ -85,15 +116,17 @@ ANTHROPIC_API_KEY=... npm run eval:extraction
 |---|---|---|
 | Review engine | `src/engine/` | Pure TypeScript, deterministic, no I/O |
 | Contract reading | `src/extract/` | Claude with structured outputs; quotes checked against the document |
+| Investigation agent | `src/investigate/` | Claude tool runner with read-only tools; verdict checked by a deterministic guard |
 | Workflow and audit | `src/store/` | Cloudflare D1; hash-chained, append-only audit table |
 | API and review screens | `src/worker/` | Cloudflare Worker behind Cloudflare Access (JWT verified) |
 | Billing and contract sources | `src/billing/` | Demo data today; QuickBooks Online and HubSpot next |
 
 ## Status
 
-Working: review engine, golden set and gate, contract reading, the confirm and
-approve workflow, the audit log and the review screens on demo data. Next:
-QuickBooks Online sandbox and HubSpot connectors, and a live extraction score.
+Working: review engine, golden set and gate, contract reading, the investigation
+agent, the confirm and approve workflow with stale-approval checks, the money
+ledger, the audit log and the review screens on demo data. Next: QuickBooks
+Online sandbox and HubSpot connectors, and live extraction and investigation scores.
 
 ## Security
 

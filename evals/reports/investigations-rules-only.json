@@ -1,0 +1,1353 @@
+{
+  "model": null,
+  "score": {
+    "asOf": "2026-11-20",
+    "cases": 8,
+    "exceptions": 8,
+    "rulesOnly": {
+      "corrections": {
+        "expected": 3,
+        "matched": 3,
+        "falseCorrections": 5,
+        "missed": 0
+      },
+      "falseCorrectionCents": 774600
+    },
+    "withAgent": {
+      "corrections": {
+        "expected": 3,
+        "matched": 3,
+        "falseCorrections": 5,
+        "missed": 0
+      },
+      "falseCorrectionCents": 774600,
+      "verdicts": [
+        {
+          "caseId": "i01",
+          "code": "EXPIRED_DISCOUNT_APPLIED",
+          "expected": "explained",
+          "proposed": "supported",
+          "final": "supported",
+          "correct": false
+        },
+        {
+          "caseId": "i02",
+          "code": "EXPIRED_DISCOUNT_APPLIED",
+          "expected": "escalate",
+          "proposed": "supported",
+          "final": "supported",
+          "correct": false
+        },
+        {
+          "caseId": "i03",
+          "code": "MINIMUM_SHORTFALL_NOT_BILLED",
+          "expected": "explained",
+          "proposed": "supported",
+          "final": "supported",
+          "correct": false
+        },
+        {
+          "caseId": "i04",
+          "code": "OVERBILLED",
+          "expected": "explained",
+          "proposed": "supported",
+          "final": "supported",
+          "correct": false
+        },
+        {
+          "caseId": "i05",
+          "code": "ESCALATOR_NOT_APPLIED",
+          "expected": "escalate",
+          "proposed": "supported",
+          "final": "supported",
+          "correct": false
+        },
+        {
+          "caseId": "i06",
+          "code": "ESCALATOR_NOT_APPLIED",
+          "expected": "supported",
+          "proposed": "supported",
+          "final": "supported",
+          "correct": true
+        },
+        {
+          "caseId": "i07",
+          "code": "EXPIRED_DISCOUNT_APPLIED",
+          "expected": "supported",
+          "proposed": "supported",
+          "final": "supported",
+          "correct": true
+        },
+        {
+          "caseId": "i08",
+          "code": "WRONG_TIER",
+          "expected": "supported",
+          "proposed": "supported",
+          "final": "supported",
+          "correct": true
+        }
+      ],
+      "falseDismissals": 0,
+      "needlessEscalations": 0,
+      "overruled": 0,
+      "toolCalls": 0,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "accuracy": 0.375
+    },
+    "gate": {
+      "pass": false,
+      "reasons": [
+        "verdict accuracy 37.5% is below 85%",
+        "5 false correction(s) drafted"
+      ]
+    }
+  },
+  "investigations": {
+    "i01": [
+      {
+        "exception": {
+          "customerId": "cus-i01",
+          "code": "EXPIRED_DISCOUNT_APPLIED",
+          "findingIndexes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "findings": [
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "i01-2026-07",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-07-01",
+              "message": "Invoice INV-I01-007 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "i01-2026-08",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-08-01",
+              "message": "Invoice INV-I01-008 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "i01-2026-09",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I01-009 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "i01-2026-10",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-10-01",
+              "message": "Invoice INV-I01-010 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            }
+          ],
+          "totalCents": 302400
+        },
+        "proposed": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "final": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "evidenceChecks": [],
+        "toolCalls": 0
+      }
+    ],
+    "i02": [
+      {
+        "exception": {
+          "customerId": "cus-i02",
+          "code": "EXPIRED_DISCOUNT_APPLIED",
+          "findingIndexes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "findings": [
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "i02-2026-07",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-07-01",
+              "message": "Invoice INV-I02-007 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "i02-2026-08",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-08-01",
+              "message": "Invoice INV-I02-008 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "i02-2026-09",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I02-009 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "i02-2026-10",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-10-01",
+              "message": "Invoice INV-I02-010 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            }
+          ],
+          "totalCents": 302400
+        },
+        "proposed": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "final": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "evidenceChecks": [],
+        "toolCalls": 0
+      }
+    ],
+    "i03": [
+      {
+        "exception": {
+          "customerId": "cus-i03",
+          "code": "MINIMUM_SHORTFALL_NOT_BILLED",
+          "findingIndexes": [
+            0
+          ],
+          "findings": [
+            {
+              "code": "MINIMUM_SHORTFALL_NOT_BILLED",
+              "kind": "leak",
+              "amountCents": 36000,
+              "period": "2026-03-01",
+              "message": "2026-03 billed $1,140.00 against a $1,500.00 minimum. The $360.00 shortfall wasn't invoiced.",
+              "sources": [
+                {
+                  "quote": "Customer commits to a minimum monthly fee of $1,500.00. Any shortfall is invoiced as a true-up.",
+                  "clause": "4.3",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "Covered items billed: $1,140.00",
+                "True-up billed: $0.00",
+                "Minimum: $1,500.00"
+              ]
+            }
+          ],
+          "totalCents": 36000
+        },
+        "proposed": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "final": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "evidenceChecks": [],
+        "toolCalls": 0
+      }
+    ],
+    "i04": [
+      {
+        "exception": {
+          "customerId": "cus-i04",
+          "code": "OVERBILLED",
+          "findingIndexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "findings": [
+            {
+              "code": "OVERBILLED",
+              "kind": "overbill",
+              "amountCents": 3100,
+              "invoiceId": "i04-2026-05",
+              "invoiceLine": 0,
+              "itemCode": "CAD-LIC",
+              "period": "2026-05-01",
+              "message": "Invoice INV-I04-013 charged $31.00 more for Design software, per licence than the contract allows.",
+              "sources": [
+                {
+                  "quote": "CAD licences: $310.00 per licence per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Fees increase by 3% on each anniversary of the Effective Date.",
+                  "clause": "7.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "CAD-LIC base contract price: $310.00",
+                "1 annual increase(s) of 3% from 2026-05-01: $319.30",
+                "Expected 5 x $319.30 = $1,596.50",
+                "Billed $1,627.50"
+              ]
+            },
+            {
+              "code": "OVERBILLED",
+              "kind": "overbill",
+              "amountCents": 3100,
+              "invoiceId": "i04-2026-06",
+              "invoiceLine": 0,
+              "itemCode": "CAD-LIC",
+              "period": "2026-06-01",
+              "message": "Invoice INV-I04-014 charged $31.00 more for Design software, per licence than the contract allows.",
+              "sources": [
+                {
+                  "quote": "CAD licences: $310.00 per licence per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Fees increase by 3% on each anniversary of the Effective Date.",
+                  "clause": "7.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "CAD-LIC base contract price: $310.00",
+                "1 annual increase(s) of 3% from 2026-05-01: $319.30",
+                "Expected 5 x $319.30 = $1,596.50",
+                "Billed $1,627.50"
+              ]
+            },
+            {
+              "code": "OVERBILLED",
+              "kind": "overbill",
+              "amountCents": 3100,
+              "invoiceId": "i04-2026-07",
+              "invoiceLine": 0,
+              "itemCode": "CAD-LIC",
+              "period": "2026-07-01",
+              "message": "Invoice INV-I04-015 charged $31.00 more for Design software, per licence than the contract allows.",
+              "sources": [
+                {
+                  "quote": "CAD licences: $310.00 per licence per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Fees increase by 3% on each anniversary of the Effective Date.",
+                  "clause": "7.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "CAD-LIC base contract price: $310.00",
+                "1 annual increase(s) of 3% from 2026-05-01: $319.30",
+                "Expected 5 x $319.30 = $1,596.50",
+                "Billed $1,627.50"
+              ]
+            },
+            {
+              "code": "OVERBILLED",
+              "kind": "overbill",
+              "amountCents": 3100,
+              "invoiceId": "i04-2026-08",
+              "invoiceLine": 0,
+              "itemCode": "CAD-LIC",
+              "period": "2026-08-01",
+              "message": "Invoice INV-I04-016 charged $31.00 more for Design software, per licence than the contract allows.",
+              "sources": [
+                {
+                  "quote": "CAD licences: $310.00 per licence per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Fees increase by 3% on each anniversary of the Effective Date.",
+                  "clause": "7.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "CAD-LIC base contract price: $310.00",
+                "1 annual increase(s) of 3% from 2026-05-01: $319.30",
+                "Expected 5 x $319.30 = $1,596.50",
+                "Billed $1,627.50"
+              ]
+            },
+            {
+              "code": "OVERBILLED",
+              "kind": "overbill",
+              "amountCents": 3100,
+              "invoiceId": "i04-2026-09",
+              "invoiceLine": 0,
+              "itemCode": "CAD-LIC",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I04-017 charged $31.00 more for Design software, per licence than the contract allows.",
+              "sources": [
+                {
+                  "quote": "CAD licences: $310.00 per licence per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Fees increase by 3% on each anniversary of the Effective Date.",
+                  "clause": "7.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "CAD-LIC base contract price: $310.00",
+                "1 annual increase(s) of 3% from 2026-05-01: $319.30",
+                "Expected 5 x $319.30 = $1,596.50",
+                "Billed $1,627.50"
+              ]
+            },
+            {
+              "code": "OVERBILLED",
+              "kind": "overbill",
+              "amountCents": 3100,
+              "invoiceId": "i04-2026-10",
+              "invoiceLine": 0,
+              "itemCode": "CAD-LIC",
+              "period": "2026-10-01",
+              "message": "Invoice INV-I04-018 charged $31.00 more for Design software, per licence than the contract allows.",
+              "sources": [
+                {
+                  "quote": "CAD licences: $310.00 per licence per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Fees increase by 3% on each anniversary of the Effective Date.",
+                  "clause": "7.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "CAD-LIC base contract price: $310.00",
+                "1 annual increase(s) of 3% from 2026-05-01: $319.30",
+                "Expected 5 x $319.30 = $1,596.50",
+                "Billed $1,627.50"
+              ]
+            }
+          ],
+          "totalCents": 18600
+        },
+        "proposed": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "final": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "evidenceChecks": [],
+        "toolCalls": 0
+      }
+    ],
+    "i05": [
+      {
+        "exception": {
+          "customerId": "cus-i05",
+          "code": "ESCALATOR_NOT_APPLIED",
+          "findingIndexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "findings": [
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i05-2026-03",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-03-01",
+              "message": "Invoice INV-I05-013 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i05-2026-04",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-04-01",
+              "message": "Invoice INV-I05-014 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i05-2026-05",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-05-01",
+              "message": "Invoice INV-I05-015 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i05-2026-06",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-06-01",
+              "message": "Invoice INV-I05-016 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i05-2026-07",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-07-01",
+              "message": "Invoice INV-I05-017 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i05-2026-08",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-08-01",
+              "message": "Invoice INV-I05-018 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i05-2026-09",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I05-019 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i05-2026-10",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-10-01",
+              "message": "Invoice INV-I05-020 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            }
+          ],
+          "totalCents": 115200
+        },
+        "proposed": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "final": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "evidenceChecks": [],
+        "toolCalls": 0
+      }
+    ],
+    "i06": [
+      {
+        "exception": {
+          "customerId": "cus-i06",
+          "code": "ESCALATOR_NOT_APPLIED",
+          "findingIndexes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "findings": [
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i06-2026-03",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-03-01",
+              "message": "Invoice INV-I06-013 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i06-2026-04",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-04-01",
+              "message": "Invoice INV-I06-014 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i06-2026-05",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-05-01",
+              "message": "Invoice INV-I06-015 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i06-2026-06",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-06-01",
+              "message": "Invoice INV-I06-016 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i06-2026-07",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-07-01",
+              "message": "Invoice INV-I06-017 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i06-2026-08",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-08-01",
+              "message": "Invoice INV-I06-018 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i06-2026-09",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I06-019 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            },
+            {
+              "code": "ESCALATOR_NOT_APPLIED",
+              "kind": "leak",
+              "amountCents": 14400,
+              "invoiceId": "i06-2026-10",
+              "invoiceLine": 0,
+              "itemCode": "WMS-SITE",
+              "period": "2026-10-01",
+              "message": "Invoice INV-I06-020 billed Warehouse management, per site at the old price. The contracted annual increase wasn't applied ($144.00 short).",
+              "sources": [
+                {
+                  "quote": "WMS subscription: $1,200.00 per site per month.",
+                  "clause": "Order Form",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "On each anniversary, Fees will increase by four percent (4%).",
+                  "clause": "6.1",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "WMS-SITE base contract price: $1,200.00",
+                "1 annual increase(s) of 4% from 2026-03-01: $1,248.00",
+                "Expected 3 x $1,248.00 = $3,744.00",
+                "Billed $3,600.00"
+              ]
+            }
+          ],
+          "totalCents": 115200
+        },
+        "proposed": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "final": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "evidenceChecks": [],
+        "toolCalls": 0
+      }
+    ],
+    "i07": [
+      {
+        "exception": {
+          "customerId": "cus-i07",
+          "code": "EXPIRED_DISCOUNT_APPLIED",
+          "findingIndexes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "findings": [
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "i07-2026-07",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-07-01",
+              "message": "Invoice INV-I07-007 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "i07-2026-08",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-08-01",
+              "message": "Invoice INV-I07-008 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "i07-2026-09",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I07-009 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            },
+            {
+              "code": "EXPIRED_DISCOUNT_APPLIED",
+              "kind": "leak",
+              "amountCents": 75600,
+              "invoiceId": "i07-2026-10",
+              "invoiceLine": 0,
+              "itemCode": "LINEN-SVC",
+              "period": "2026-10-01",
+              "message": "Invoice INV-I07-010 still applied a discount on Linen service, per bed after it ended ($756.00 short).",
+              "sources": [
+                {
+                  "quote": "Linen service: $42.00 per licensed bed per month.",
+                  "clause": "Schedule 1",
+                  "documentId": "msa"
+                },
+                {
+                  "quote": "Customer receives a 15% introductory discount through June 30, 2026.",
+                  "clause": "Schedule 1, note 2",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "LINEN-SVC base contract price: $42.00",
+                "Introductory discount ended 2026-06-30, so it no longer applies",
+                "Expected 120 x $42.00 = $5,040.00",
+                "Billed $4,284.00"
+              ]
+            }
+          ],
+          "totalCents": 302400
+        },
+        "proposed": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "final": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "evidenceChecks": [],
+        "toolCalls": 0
+      }
+    ],
+    "i08": [
+      {
+        "exception": {
+          "customerId": "cus-i08",
+          "code": "WRONG_TIER",
+          "findingIndexes": [
+            0
+          ],
+          "findings": [
+            {
+              "code": "WRONG_TIER",
+              "kind": "leak",
+              "amountCents": 18000,
+              "invoiceId": "i08-2026-09",
+              "invoiceLine": 0,
+              "itemCode": "API-CALLS",
+              "period": "2026-09-01",
+              "message": "Invoice INV-I08-009 priced API calls, per thousand at the wrong volume tier for the quantity billed ($180.00 short).",
+              "sources": [
+                {
+                  "quote": "Usage is priced on all units at the tier reached: <100k $2.00; 100k+ $1.60; 500k+ $1.20 per thousand.",
+                  "clause": "Pricing Exhibit",
+                  "documentId": "msa"
+                }
+              ],
+              "workings": [
+                "API-CALLS base tier from 100 units: $1.60",
+                "Expected 450 x $1.60 = $720.00",
+                "Billed $540.00"
+              ]
+            }
+          ],
+          "totalCents": 18000
+        },
+        "proposed": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "final": {
+          "verdict": "supported",
+          "explanation": "Rules only: not investigated.",
+          "evidence": [],
+          "questions": []
+        },
+        "evidenceChecks": [],
+        "toolCalls": 0
+      }
+    ]
+  }
+}
