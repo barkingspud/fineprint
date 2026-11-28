@@ -31,6 +31,11 @@ export class DemoBillingSource implements BillingSource, ContractSource {
       .map((c) => ({ contractId: c.expected.contractId, documents: c.documents }));
   }
 
+  /** Demo data has no payments, so nothing is ever reported as collected. */
+  async settledCents(): Promise<number> {
+    return 0;
+  }
+
   async createCorrection(draft: CorrectionDraft, ref: { correctionId: string }) {
     const externalId = `DEMO-${draft.type === "credit_memo" ? "CM" : "INV"}-${ref.correctionId.slice(-6).toUpperCase()}`;
     this.created.push({ draft, externalId });

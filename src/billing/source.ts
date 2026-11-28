@@ -14,6 +14,11 @@ export interface BillingSource {
   listInvoices(customerId: string, since?: string): Promise<IssuedInvoice[]>;
   listCatalog(): Promise<CatalogItem[]>;
   createCorrection(draft: CorrectionDraft, ref: { correctionId: string; approvedBy: string }): Promise<{ externalId: string }>;
+  /**
+   * How much of a posted correction has been settled: paid by the customer for a
+   * supplemental invoice, or applied for a credit memo. Read-only.
+   */
+  settledCents(externalId: string, type: CorrectionDraft["type"]): Promise<number>;
 }
 
 /** Where signed contracts come from (a CRM such as HubSpot, a file store, or the demo set). */

@@ -13,6 +13,7 @@ import type { ContractTerms } from "../domain/types";
 import { extractTerms } from "../extract/extract";
 import { checkTermsQuotes } from "../extract/verify";
 import { verifyAuditChain } from "../store/audit";
+import { ledger, syncCollections } from "../store/ledger";
 import {
   confirmTerms,
   decideCorrection,
@@ -210,6 +211,15 @@ export default {
         }
         const c = await getCorrection(env.DB, id);
         return c ? json(c) : json({ error: "No such correction." }, 404);
+      }
+
+      // GET /api/ledger: found, approved, posted and collected, kept apart
+      if (parts[0] === "ledger") return json(await ledger(env.DB));
+
+      // POST /api/collections/sync: read what's been paid or applied in the billing system
+      if (parts[0] === "collections" && parts[1] === "sync" && req.method === "POST") {
+        if (actor.role === "viewer") throw new WorkflowError("Viewers can't sync collections.", 403);
+        return json(await syncCollections(env.DB, billing, actor));
       }
 
       // GET /api/audit, /api/audit/verify

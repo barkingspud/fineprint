@@ -137,3 +137,25 @@ describe("audit log", () => {
     expect(await verifyAuditChain(db)).toEqual({ ok: false, events: 3, brokenAt: 2 });
   });
 });
+
+describe("money ledger", () => {
+  it("keeps found, approved, posted and collected apart", async () => {
+    const { ledger, syncCollections } = await import("../src/store/ledger");
+    await confirmedBluebird(specialist);
+    const { correctionIds } = await runReview(db, { customerId: "cus-s02", invoices: bluebird.invoices, policy, asOf: AS_OF, actor: specialist });
+    // A second review of the same customer must not double-count what was found.
+    await runReview(db, { customerId: "cus-s02", invoices: bluebird.invoices, policy, asOf: AS_OF, actor: specialist });
+    let l = await ledger(db);
+    expect(l.underbilled).toEqual({ foundCents: 115200, approvedCents: 0, postedCents: 0, collectedCents: 0 });
+    expect(l.pendingCents).toBe(230400);
+
+    const id = correctionIds[0]!;
+    await decideCorrection(db, id, "approve", controller, policy, "ok");
+    await markPosted(db, id, "QBO-77", controller, policy);
+    const paid = { name: "test", settledCents: async () => 50000 } as unknown as import("../src/billing/source").BillingSource;
+    expect(await syncCollections(db, paid, controller)).toEqual({ checked: 1, changed: 1 });
+    l = await ledger(db);
+    expect(l.underbilled).toEqual({ foundCents: 115200, approvedCents: 115200, postedCents: 115200, collectedCents: 50000 });
+    expect(await verifyAuditChain(db)).toMatchObject({ ok: true });
+  });
+});

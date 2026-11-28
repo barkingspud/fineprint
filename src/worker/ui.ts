@@ -85,12 +85,15 @@ function show(html) { $("#app").innerHTML = html; }
 function fail(e) { const d = document.createElement("div"); d.className = "err"; d.textContent = e.message; $("#app").prepend(d); window.scrollTo(0, 0); }
 
 async function customers() {
-  const list = await api("/customers");
-  const leak = list.reduce((s, c) => s + (c.lastRun?.leak_cents || 0), 0);
-  const over = list.reduce((s, c) => s + (c.lastRun?.overbill_cents || 0), 0);
-  const reviewed = list.filter((c) => c.lastRun).length;
+  const [list, l] = await Promise.all([api("/customers"), api("/ledger")]);
+  const u = l.underbilled, o = l.overbilled;
   show(\`<h1>Customers</h1><p class="sub">Each contract's terms are drafted, confirmed by a person, then every invoice is checked against them.</p>
-  <div class="kpi"><div><span>Reviewed</span><b>\${reviewed} of \${list.length}</b></div><div><span>Under-billed found</span><b>\${money(leak)}</b></div><div><span>Over-billed found</span><b>\${money(over)}</b></div></div>
+  <div class="kpi"><div><span>Reviewed</span><b>\${l.customersReviewed} of \${list.length}</b></div>
+    <div><span>Under-billed found</span><b>\${money(u.foundCents)}</b></div><div><span>Approved</span><b>\${money(u.approvedCents)}</b></div>
+    <div><span>Posted to billing</span><b>\${money(u.postedCents)}</b></div><div><span>Collected</span><b>\${money(u.collectedCents)}</b></div></div>
+  <div class="kpi"><div><span>Over-billed found</span><b>\${money(o.foundCents)}</b></div><div><span>Credits approved</span><b>\${money(o.approvedCents)}</b></div>
+    <div><span>Credits posted</span><b>\${money(o.postedCents)}</b></div><div><span>Credits applied</span><b>\${money(o.collectedCents)}</b></div></div>
+  <p class="note">Only "Collected" is money in the bank. Found is what the latest review says; approved and posted are steps on the way.</p>
   <table><tr><th>Customer</th><th>Terms</th><th>Last review</th><th class="num">Under-billed</th><th class="num">Over-billed</th></tr>
   \${list.map((c) => \`<tr><td><a href="#/c/\${esc(c.id)}">\${esc(c.name)}</a></td>
     <td>\${c.terms?.confirmed ? \`<span class="pill confirmed">confirmed v\${c.terms.confirmed}</span>\` : c.terms?.draft ? \`<span class="pill draft">draft v\${c.terms.draft}</span>\` : '<span class="note">none yet</span>'}</td>
