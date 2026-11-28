@@ -103,6 +103,24 @@ describe("investigation guard", () => {
     expect(g.final.questions.some((q) => q.includes("CM-881"))).toBe(true);
   });
 
+  it("accepts a field quoted from the record as the tools showed it", () => {
+    const c = byId("i06");
+    const quote = `"unitPriceCents": ${c.invoices[0]!.lines[0]!.unitPriceCents}`;
+    const ok = guardReport(
+      exceptionOf(c),
+      { verdict: "supported", explanation: "Price unchanged.", evidence: [{ source: "invoice", ref: c.invoices[0]!.id, quote }], questions: [] },
+      sources(c),
+    );
+    expect(ok.final.verdict).toBe("supported");
+    expect(ok.checks.every((k) => k.found)).toBe(true);
+    const wrong = guardReport(
+      exceptionOf(c),
+      { verdict: "supported", explanation: "Price unchanged.", evidence: [{ source: "invoice", ref: c.invoices[0]!.id, quote: `"unitPriceCents": 999999` }], questions: [] },
+      sources(c),
+    );
+    expect(wrong.final.verdict).toBe("escalate");
+  });
+
   it("won't accept evidence from a record that doesn't exist", () => {
     const c = byId("i05");
     const g = guardReport(

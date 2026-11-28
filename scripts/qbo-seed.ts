@@ -8,6 +8,9 @@
  *   npm run qbo:seed -- --only=s02,i04     # some customers
  *   npm run qbo:seed -- --check            # read back and compare only, no writes
  *
+ * Behind an HTTPS proxy (as in a cloud dev container), set NODE_USE_ENV_PROXY=1 so
+ * Node's fetch uses it; otherwise the Intuit host lookups fail with ENOTFOUND.
+ *
  * Safe to re-run: anything already there (matched by name or document number) is
  * skipped. Refuses to run against production. QuickBooks may rotate the refresh
  * token; the latest is kept in .qbo-tokens.json (ignored by Git).
